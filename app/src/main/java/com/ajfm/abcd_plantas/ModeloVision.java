@@ -85,27 +85,40 @@ public class ModeloVision extends ViewModel {
     public void setAllGeneros(List<genero> v) { allGeneros.setValue(v); }
 
     public void obtenerOpcionesAsync(int t) {
+        obtenerOpcionesAsync(t, null);
+    }
+
+    public void obtenerOpcionesAsync(int t, String division) {
         new Thread(() -> {
             List<String> resList = new ArrayList<>();
             PlantasRepository repo = PlantasRepository.getInstance();
-            Log.d("vm", "obtenerOpcionesAsync: t=" + t );
-            
+            Log.d("vm", "obtenerOpcionesAsync: t=" + t + ", division=" + division);
+
             switch (t) {
                 case 1:
-                    resList.add(divisiones[1]);
-                    resList.add(divisiones[2]);
-                    resList.add(divisiones[3]);
+                    for (String d : divisiones) {
+                        if (d != null && !d.trim().isEmpty()) resList.add(d);
+                    }
                     break;
                 case 16:
-                    for (familia_unificada fu : repo.allFamUnificadas) { resList.add(fu.getFamili1()); }
-                    break;
+                    if (division == null || division.trim().isEmpty()) {
+                        resList.addAll(repo.getFamiliasTodas());
+                    } else {
+                        resList.addAll(repo.getFamiliasPorDivision(division));
+                    }
+                    familiasFiltradas.postValue(resList);
+                    opcionesFiltradas.postValue(resList);
+                    return;
                 case 32:
-                    for (IdsGenero g : repo.allGenerosUnic) resList.add(g.getNombreGenero());
+                    resList.addAll(repo.getGenerosTodos());
+                    // Post to generosFiltrados so fragments observing genres receive the list
+                    generosFiltrados.postValue(resList);
+                    return;
+                default:
                     break;
-
             }
+
             Log.d("vm", "Posteando " + resList.size() + " opciones");
-            familiasFiltradas.postValue(resList);
             opcionesFiltradas.postValue(resList);
         }).start();
     }
@@ -114,14 +127,8 @@ public class ModeloVision extends ViewModel {
         new Thread(() -> {
             List<String> resList = new ArrayList<>();
             PlantasRepository repo = PlantasRepository.getInstance();
-            int fuId = 0;
-            for (familia_unificada fu : repo.allFamUnificadas) {
-                if (fu.getFamili1().equalsIgnoreCase(nombreFamilia) || fu.getFamili2().equalsIgnoreCase(nombreFamilia)) {
-                    fuId = fu.getId_FUClav(); break;
-                }
-            }
-            if (fuId != 0) {
-                for (IdsGenero g : repo.allGenerosUnic) { if (g.getId_Familia() == fuId) resList.add(g.getNombreGenero()); }
+            if (nombreFamilia != null && !nombreFamilia.trim().isEmpty()) {
+                resList.addAll(repo.getGenerosPorFamilia(nombreFamilia));
             }
             generosFiltrados.postValue(resList);
         }).start();
