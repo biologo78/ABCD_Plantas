@@ -132,6 +132,7 @@ public class zz_0_Inicio_clasificar extends Fragment {
             }
         });
 
+        spnDiv.setOnTouchListener((v, event) -> { android.util.Log.d("VM_DBG", "spnDiv touched adapterCount=" + (spnDiv.getAdapter() != null ? spnDiv.getAdapter().getCount() : -1)); return false; });
         spnDiv.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -156,6 +157,7 @@ public class zz_0_Inicio_clasificar extends Fragment {
             }
         });
 
+        spnFam.setOnTouchListener((v, event) -> { android.util.Log.d("VM_DBG", "spnFam touched adapterCount=" + (spnFam.getAdapter() != null ? spnFam.getAdapter().getCount() : -1)); return false; });
         spnFam.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -178,6 +180,7 @@ public class zz_0_Inicio_clasificar extends Fragment {
             }
         });
 
+        spnGen.setOnTouchListener((v, event) -> { android.util.Log.d("VM_DBG", "spnGen touched adapterCount=" + (spnGen.getAdapter() != null ? spnGen.getAdapter().getCount() : -1)); return false; });
         spnGen.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
