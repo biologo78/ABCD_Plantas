@@ -1,6 +1,7 @@
 package com.ajfm.abcd_plantas.fragmentos;
 
 import static android.view.View.GONE;
+import static android.view.View.INVISIBLE;
 import static android.view.View.VISIBLE;
 import static com.ajfm.abcd_plantas.MainActivity.myViewPager2;
 import static com.ajfm.abcd_plantas.SplashActivity.divisiones;
@@ -47,16 +48,16 @@ public class zz_0_Inicio_clasificar extends Fragment {
     private String textSelectG = "";
     private String textSelectFinal = "";
 
-    private RadioGroup rgMainMode, rGroup;
-    private RadioButton rbFam, rbGen, rB1, rB2, rB3;
-    private CheckBox chkD;
-    private Button btn7, btn2;
-    private Spinner spn6, spn7;
-    private LinearLayout llH2, llH3;
-    private EditText etFam;
+    private RadioGroup  rbGroup;
+    private RadioButton rbDiv, rbFam, rbGen;
+     private Button btn7;
+    private Spinner spnDiv, spnFam, spnGen;
+    private LinearLayout llH1, llH2, llH3;
+    private EditText etDiv, etFam, etGen;
 
     private List<String> listFamilies = new ArrayList<>();
     private List<String> listGenres = new ArrayList<>();
+    private ArrayAdapter<String> adapterDiv;
     private ArrayAdapter<String> adapterFam;
     private ArrayAdapter<String> adapterGen;
 
@@ -75,24 +76,26 @@ public class zz_0_Inicio_clasificar extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_zz_0__inicio_clasificar, container, false);
 
-        rgMainMode = view.findViewById(R.id.rgMainMode);
+        rbGroup = view.findViewById(R.id.rbGroup);
+        rbDiv = view.findViewById(R.id.rbDiv);
         rbFam = view.findViewById(R.id.rbFam);
         rbGen = view.findViewById(R.id.rbGen);
-        
-        rGroup = view.findViewById(R.id.rGroup);
-        rB1 = view.findViewById(R.id.rB1);
-        rB2 = view.findViewById(R.id.rB2);
-        rB3 = view.findViewById(R.id.rB3);
-        
-        chkD = view.findViewById(R.id.chkD);
-        btn2 = view.findViewById(R.id.btn2);
+
         btn7 = view.findViewById(R.id.btn7);
 
+        llH1 = view.findViewById(R.id.llH1);
         llH2 = view.findViewById(R.id.llH2);
         llH3 = view.findViewById(R.id.llH3);
+
+        etDiv = view.findViewById(R.id.etDiv);
         etFam = view.findViewById(R.id.etFam);
-        spn6 = view.findViewById(R.id.spin0);
-        spn7 = view.findViewById(R.id.spin1);
+        etGen = view.findViewById(R.id.etGen);
+
+        spnDiv = view.findViewById(R.id.spinDiv);
+        spnFam = view.findViewById(R.id.spinFam);
+        spnGen = view.findViewById(R.id.spinGen);
+
+        rbGroup.setVisibility(VISIBLE);
 
         setupListeners();
         setupObservers();
@@ -101,80 +104,97 @@ public class zz_0_Inicio_clasificar extends Fragment {
     }
 
     private void setupListeners() {
-        chkD.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            rGroup.setVisibility(isChecked ? VISIBLE : GONE);
-            if (!isChecked) {
-                rB1.setChecked(false); rB2.setChecked(false); rB3.setChecked(false);
-                textSelectD = "";
-                refreshData();
-            }
-        });
-
-        rgMainMode.setOnCheckedChangeListener((group, checkedId) -> {
+        rbGroup.setOnCheckedChangeListener((group, checkedId) -> {
             limpiarListas();
-            llH2.setVisibility(VISIBLE);
-            if (checkedId == R.id.rbFam) {
+            if (checkedId == R.id.rbDiv) {
+                etDiv.setHint("Elige una División");
+                llH1.setVisibility(VISIBLE);//DIV
+                llH2.setVisibility(GONE);//FAM
+                llH3.setVisibility(GONE);//GEN
+            } else if (checkedId == R.id.rbFam) {
                 etFam.setHint("Escriba para filtrar Familias");
-                llH3.setVisibility(GONE);
+                llH1.setVisibility(GONE);//DIV
+                llH2.setVisibility(VISIBLE);//FAM
+                llH3.setVisibility(GONE);//GEN
             } else if (checkedId == R.id.rbGen) {
-                etFam.setHint("Escriba para filtrar Géneros");
-                llH3.setVisibility(GONE);
-            }
+                etGen.setHint("Escriba para filtrar Géneros");
+                llH1.setVisibility(GONE);//DIV
+                llH2.setVisibility(GONE);//FAM
+                llH3.setVisibility(VISIBLE);//GEN
+                }
             refreshData();
         });
-
-        rB1.setOnCheckedChangeListener((bv, isChecked) -> { if(isChecked) { textSelectD = divisiones[1]; refreshData(); } });
-        rB2.setOnCheckedChangeListener((bv, isChecked) -> { if(isChecked) { textSelectD = divisiones[2]; refreshData(); } });
-        rB3.setOnCheckedChangeListener((bv, isChecked) -> { if(isChecked) { textSelectD = divisiones[3]; refreshData(); } });
-
-        spn6.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        spnDiv.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String selected = (String) spn6.getItemAtPosition(position);
+                if (position == 0) textSelectD = "";
+                else {
+                    textSelectD = (String) spnDiv.getItemAtPosition(position);
+                }
+                if (rbDiv.isChecked()) {
+                    textSelectF = "";
+                    textSelectG = "";
+                }
+                refreshData();
+            }
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                textSelectD = "";
+            }
+        });
+        spnFam.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selected = (String) spnFam.getItemAtPosition(position);
                 if (rbFam.isChecked()) {
                     textSelectF = selected;
                     textSelectG = "";
                     viewModel.obtenerGenerosPorFamiliaAsync(textSelectF);
-                } else {
+                } /*else {
                     textSelectG = selected;
                     familia_unificada fu = encontrarFUDeGenero(selected);
                     if (fu != null) {
                         textSelectF = fu.getFamili1();
                         if (textSelectD.isEmpty()) textSelectD = fu.getClava_estado();
                     }
-                }
+                }*/
                 btn7.setVisibility(VISIBLE);
                 hideKeyboard();
             }
             @Override public void onNothingSelected(AdapterView<?> parent) {}
         });
 
-        spn7.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        spnGen.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 if (position == 0) textSelectG = "";
-                else textSelectG = (String) spn7.getItemAtPosition(position);
+                else textSelectG = (String) spnGen.getItemAtPosition(position);
             }
             @Override public void onNothingSelected(AdapterView<?> parent) { textSelectG = ""; }
         });
 
+        etDiv.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {filterList(s.toString());}
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+        });
         etFam.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { filterList(s.toString()); }
             @Override public void afterTextChanged(Editable s) {}
         });
 
-        btn2.setOnClickListener(v -> limpiarTodo());
+       // btn2.setOnClickListener(v -> limpiarTodo());
         
         btn7.setOnClickListener(v -> {
             int nSel = calcularNumSelect();
             String resumen = "D: " + (textSelectD.isEmpty() ? "Todas" : textSelectD) + "\nF: " + textSelectF;
             if (!textSelectG.isEmpty()) resumen += "\nG: " + textSelectG;
-            textSelectD="unico";
-            textSelectF="unico2";
-            textSelectG="unico3";
-            nSel=14;
-
             viewModel.setmuttextSelectD(Objects.requireNonNullElse(textSelectD, "vacío"));
             viewModel.setmuttextSelectF(Objects.requireNonNullElse(textSelectF,"vacío2"));
             viewModel.setmuttextSelectG(Objects.requireNonNullElse(textSelectG,"vacío3"));
@@ -192,13 +212,26 @@ public class zz_0_Inicio_clasificar extends Fragment {
     }
 
     private void setupObservers() {
+        viewModel.getFamiliasFiltradas().observe(getViewLifecycleOwner(),opciones ->{
+            List<String> divisiones0 = new ArrayList<>();
+            if (opciones != null) {
+                divisiones0 = sortAlphabeticallyIgnoringNumber(opciones);
+                divisiones0.add(0, "--- Sin División seleccionada ---");
+                adapterDiv = new ArrayAdapter<>(requireContext(), R.layout.unspinner, divisiones0);
+                adapterDiv.setDropDownViewResource(R.layout.unspinner);
+                spnDiv.setAdapter(adapterDiv);
+                Log.d("spin", "spnDiv cargado con " + divisiones0.size() + " items");
+            }
+            });
+
         viewModel.getOpcionesFiltradas().observe(getViewLifecycleOwner(), opciones -> {
             if (opciones != null) {
                 listFamilies = sortAlphabeticallyIgnoringNumber(opciones);
+                listFamilies.add(0, "--- Sin Familia seleccionada ---");
                 adapterFam = new ArrayAdapter<>(requireContext(), R.layout.unspinner, listFamilies);
                 adapterFam.setDropDownViewResource(R.layout.unspinner4);
-                spn6.setAdapter(adapterFam);
-                Log.d("ui", "spn6 cargado con " + listFamilies.size() + " items");
+                spnFam.setAdapter(adapterFam);
+                Log.d("spin", "spnFam cargado con " + listFamilies.size() + " items");
             }
         });
 
@@ -208,22 +241,20 @@ public class zz_0_Inicio_clasificar extends Fragment {
                 listGenres.add(0, "--- Sin género seleccionado ---");
                 adapterGen = new ArrayAdapter<>(requireContext(), R.layout.unspinner, listGenres);
                 adapterGen.setDropDownViewResource(R.layout.unspinner3);
-                spn7.setAdapter(adapterGen);
+                spnGen.setAdapter(adapterGen);
                 llH3.setVisibility(VISIBLE);
+                Log.d("spin", "spnGen cargado con " + listGenres.size() + " items");
+
             }
         });
     }
 
     private void refreshData() {
         int t = 0;
+        if (rbDiv.isChecked()) t = 1;
         if (rbFam.isChecked()) t = 16;
         if (rbGen.isChecked()) t = 32;
-        if (!textSelectD.isEmpty()) {
-            if (textSelectD.equals(divisiones[1])) t += 2;
-            if (textSelectD.equals(divisiones[2])) t += 4;
-            if (textSelectD.equals(divisiones[3])) t += 8;
-        }
-        viewModel.obtenerOpcionesAsync(t, textSelectD);
+        viewModel.obtenerOpcionesAsync(t);
     }
 
     private void filterList(String query) {
@@ -232,12 +263,12 @@ public class zz_0_Inicio_clasificar extends Fragment {
             if (extractText(s).toLowerCase().contains(query.toLowerCase())) filtered.add(s);
         }
         adapterFam = new ArrayAdapter<>(requireContext(), R.layout.unspinner, filtered);
-        spn6.setAdapter(adapterFam);
+        spnFam.setAdapter(adapterFam);
     }
 
     private int calcularNumSelect() {
         int n = 0;
-        if (chkD.isChecked()) n += 1;
+        if (rbDiv.isChecked()) n += 1;
         if (rbFam.isChecked()) n += 16;
         if (rbGen.isChecked()) n += 32;
         if (!textSelectG.isEmpty()) n |= 32;
@@ -249,18 +280,18 @@ public class zz_0_Inicio_clasificar extends Fragment {
 
     private void limpiarListas() {
         listFamilies.clear(); listGenres.clear();
-        textSelectF = ""; textSelectG = "";
+        textSelectD="";   textSelectF = ""; textSelectG = "";
         if (adapterFam != null) adapterFam.notifyDataSetChanged();
         if (adapterGen != null) adapterGen.notifyDataSetChanged();
     }
 
     private void limpiarTodo() {
-        chkD.setChecked(false); rgMainMode.clearCheck();
-        rB1.setChecked(false); rB2.setChecked(false); rB3.setChecked(false);
+        rbGroup.clearCheck();
         llH2.setVisibility(GONE); llH3.setVisibility(GONE);
-        //btn7.setVisibility(GONE);
         textSelectD = ""; textSelectF = ""; textSelectG = "";
+        etDiv.setText("");
         etFam.setText("");
+        etGen.setText("");
     }
 
     private familia_unificada encontrarFUDeGenero(String name) {
@@ -274,6 +305,16 @@ public class zz_0_Inicio_clasificar extends Fragment {
         return null;
     }
 
+    private familia_unificada encontrarFUDe(String nombreDiv){
+        for (familia_unificada f : PlantasRepository.getInstance().allFamUnificadas) {
+            if (f.getClava_estado().equalsIgnoreCase(nombreDiv)){
+                for (String d : divisiones){
+                    if (d.equalsIgnoreCase(f.getClava_estado())) return f;
+                }
+            }
+        }
+    return null;
+    }
     private void hideKeyboard() {
         InputMethodManager imm = (InputMethodManager) requireActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
         View f = requireActivity().getCurrentFocus();

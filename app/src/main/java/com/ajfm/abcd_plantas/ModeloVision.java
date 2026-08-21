@@ -1,9 +1,13 @@
 package com.ajfm.abcd_plantas;
 
+import static android.app.ProgressDialog.show;
+import static android.widget.Toast.LENGTH_LONG;
+
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -12,6 +16,9 @@ import androidx.lifecycle.ViewModel;
 import com.ajfm.abcd_plantas.modelos.*;
 import java.util.ArrayList;
 import java.util.List;
+import static com.ajfm.abcd_plantas.SplashActivity.divisiones;
+
+import kotlin.collections.ArrayDeque;
 
 public class ModeloVision extends ViewModel {
     public ModeloVision() {
@@ -21,6 +28,8 @@ public class ModeloVision extends ViewModel {
     private final MutableLiveData<List<String>> opcionesFiltradas = new MutableLiveData<>();
     public LiveData<List<String>> getOpcionesFiltradas() { return opcionesFiltradas; }
 
+    private final MutableLiveData<List<String>> familiasFiltradas = new MutableLiveData<>();
+    public LiveData<List<String>> getFamiliasFiltradas() {return familiasFiltradas;}
     private final MutableLiveData<List<String>> generosFiltrados = new MutableLiveData<>();
     public LiveData<List<String>> getGenerosFiltrados() { return generosFiltrados; }
 
@@ -75,31 +84,28 @@ public class ModeloVision extends ViewModel {
     public void setresIdLam(int v) { resIdLam.setValue(v); }
     public void setAllGeneros(List<genero> v) { allGeneros.setValue(v); }
 
-    public void obtenerOpcionesAsync(int t, String division) {
+    public void obtenerOpcionesAsync(int t) {
         new Thread(() -> {
             List<String> resList = new ArrayList<>();
             PlantasRepository repo = PlantasRepository.getInstance();
-            Log.d("vm", "obtenerOpcionesAsync: t=" + t + ", div=" + division);
+            Log.d("vm", "obtenerOpcionesAsync: t=" + t );
             
             switch (t) {
-                case 16: case 17: case 48: case 49:
+                case 1:
+                    resList.add(divisiones[1]);
+                    resList.add(divisiones[2]);
+                    resList.add(divisiones[3]);
+                    break;
+                case 16:
                     for (familia_unificada fu : repo.allFamUnificadas) { resList.add(fu.getFamili1()); }
                     break;
-                case 19: case 21: case 25: case 51: case 53: case 57:
-                    for (familia_unificada fu : repo.allFamUnificadas) { 
-                        if (division != null && division.equalsIgnoreCase(fu.getClava_estado())) resList.add(fu.getFamili1()); 
-                    }
-                    break;
-                case 32: case 33:
+                case 32:
                     for (IdsGenero g : repo.allGenerosUnic) resList.add(g.getNombreGenero());
                     break;
-                case 35: case 37: case 41:
-                    for (IdsGenero g : repo.allGenerosUnic) {
-                        if (division != null && division.equalsIgnoreCase(g.getNombreGrupo())) resList.add(g.getNombreGenero());
-                    }
-                    break;
+
             }
             Log.d("vm", "Posteando " + resList.size() + " opciones");
+            familiasFiltradas.postValue(resList);
             opcionesFiltradas.postValue(resList);
         }).start();
     }
