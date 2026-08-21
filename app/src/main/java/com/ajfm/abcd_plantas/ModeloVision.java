@@ -106,11 +106,13 @@ public class ModeloVision extends ViewModel {
                     } else {
                         resList.addAll(repo.getFamiliasPorDivision(division));
                     }
+                    Log.d("vm", "familiasFiltradas size=" + resList.size());
                     familiasFiltradas.postValue(resList);
                     opcionesFiltradas.postValue(resList);
                     return;
                 case 32:
                     resList.addAll(repo.getGenerosTodos());
+                    Log.d("vm", "generosFiltrados size=" + resList.size());
                     // Post to generosFiltrados so fragments observing genres receive the list
                     generosFiltrados.postValue(resList);
                     return;

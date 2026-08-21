@@ -90,4 +90,47 @@ public class PlantasRepository {
             }
         }).start();
     }
+
+    public List<String> getFamiliasTodas() {
+        List<String> res = new ArrayList<>();
+        for (familia_unificada fu : allFamUnificadas) {
+            if (fu.getFamili1() != null && !fu.getFamili1().trim().isEmpty()) {
+                res.add(fu.getFamili1());
+            }
+        }
+        return res;
+    }
+
+    public List<String> getFamiliasPorDivision(String division) {
+        List<String> res = new ArrayList<>();
+        if (division == null || division.trim().isEmpty()) return res;
+        for (familia_unificada fu : allFamUnificadas) {
+            if (division.equalsIgnoreCase(fu.getClava_estado()) && fu.getFamili1() != null && !fu.getFamili1().trim().isEmpty()) {
+                res.add(fu.getFamili1());
+            }
+        }
+        return res;
+    }
+
+    public List<String> getGenerosTodos() {
+        List<String> res = new ArrayList<>();
+        for (IdsGenero g : allGenerosUnic) {
+            if (g.getNombreGenero() != null && !g.getNombreGenero().trim().isEmpty()) {
+                res.add(g.getNombreGenero());
+            }
+        }
+        return res;
+    }
+
+    public List<String> getGenerosPorFamilia(String nombreFamilia) {
+        List<String> res = new ArrayList<>();
+        if (nombreFamilia == null || nombreFamilia.trim().isEmpty()) return res;
+        for (IdsGenero g : allGenerosUnic) {
+            if (g.getNombreFamilia() != null && g.getNombreFamilia().equalsIgnoreCase(nombreFamilia)
+                    && g.getNombreGenero() != null && !g.getNombreGenero().trim().isEmpty()) {
+                res.add(g.getNombreGenero());
+            }
+        }
+        return res;
+    }
 }
