@@ -147,6 +147,9 @@ public class zz_0_Inicio_clasificar extends Fragment {
                 textSelectF = "";
                 textSelectG = "";
                 setGenreAdapter(new ArrayList<>());
+                // update ViewModel with division selection
+                viewModel.setmuttextSelectD(textSelectD);
+                viewModel.setmutnumSelect(calcularNumSelect());
                 if (rbDiv.isChecked()) {
                     viewModel.obtenerOpcionesAsync(16, textSelectD);
                 }
@@ -169,6 +172,9 @@ public class zz_0_Inicio_clasificar extends Fragment {
 
                 textSelectF = (String) spnFam.getItemAtPosition(position);
                 textSelectG = "";
+                // Update ViewModel with family selection and request genres
+                viewModel.setmuttextSelectF(textSelectF);
+                viewModel.setmutnumSelect(calcularNumSelect());
                 if (rbDiv.isChecked() || rbFam.isChecked()) {
                     viewModel.obtenerGenerosPorFamiliaAsync(textSelectF);
                 }
@@ -189,6 +195,9 @@ public class zz_0_Inicio_clasificar extends Fragment {
                     return;
                 }
                 textSelectG = (String) spnGen.getItemAtPosition(position);
+                // update ViewModel with genre selection
+                viewModel.setmuttextSelectG(textSelectG);
+                viewModel.setmutnumSelect(calcularNumSelect());
             }
 
             @Override public void onNothingSelected(AdapterView<?> parent) {
@@ -265,6 +274,16 @@ public class zz_0_Inicio_clasificar extends Fragment {
         adapterFam.setDropDownViewResource(R.layout.unspinner4);
         spnFam.setAdapter(adapterFam);
         android.util.Log.d("VM_DBG", "zz_0 setFamilyAdapter size=" + base.size());
+        // Auto-select first real item (index 1) to improve UX and populate ViewModel
+        if (base.size() > 1) {
+            spnFam.setSelection(1);
+            String sel = base.get(1);
+            textSelectF = sel;
+            viewModel.setmuttextSelectF(sel);
+            // update numSelect
+            viewModel.setmutnumSelect(calcularNumSelect());
+            android.util.Log.d("VM_DBG", "zz_0 auto-selected family=" + sel);
+        }
     }
 
     private void setGenreAdapter(List<String> items) {
@@ -279,6 +298,15 @@ public class zz_0_Inicio_clasificar extends Fragment {
         adapterGen.setDropDownViewResource(R.layout.unspinner3);
         spnGen.setAdapter(adapterGen);
         android.util.Log.d("VM_DBG", "zz_0 setGenreAdapter size=" + base.size());
+        // Auto-select first real item (index 1)
+        if (base.size() > 1) {
+            spnGen.setSelection(1);
+            String sel = base.get(1);
+            textSelectG = sel;
+            viewModel.setmuttextSelectG(sel);
+            viewModel.setmutnumSelect(calcularNumSelect());
+            android.util.Log.d("VM_DBG", "zz_0 auto-selected genre=" + sel);
+        }
     }
 
     private void filterDivisionList(String query) {
