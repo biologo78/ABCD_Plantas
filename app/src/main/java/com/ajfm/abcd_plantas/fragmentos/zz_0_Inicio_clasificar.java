@@ -298,6 +298,10 @@ public class zz_0_Inicio_clasificar extends Fragment {
         if (listFamilies.isEmpty()) {
             return;
         }
+        if (query == null || query.trim().isEmpty()) {
+            setFamilyAdapter(listFamilies);
+            return;
+        }
         List<String> filtered = new ArrayList<>();
         for (String item : listFamilies) {
             if (item != null && !item.equals("--- Sin Familia seleccionada ---")
@@ -310,6 +314,10 @@ public class zz_0_Inicio_clasificar extends Fragment {
 
     private void filterGenreList(String query) {
         if (listGenres.isEmpty()) {
+            return;
+        }
+        if (query == null || query.trim().isEmpty()) {
+            setGenreAdapter(listGenres);
             return;
         }
         List<String> filtered = new ArrayList<>();
