@@ -17,7 +17,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import androidx.lifecycle.ViewModelProvider;
+
+import com.ajfm.abcd_plantas.ModeloVision;
 import com.ajfm.abcd_plantas.R;
+import com.ajfm.abcd_plantas.modelos.planta;
+import com.bumptech.glide.Glide;
+import com.squareup.picasso.Picasso;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +45,7 @@ public class zz_3_agregar extends Fragment {
     private ImageView imgBB;
 
     private ContentValues cVPlanta;
+    private ModeloVision viewModel;
 
     public zz_3_agregar() {
         // Required empty public constructor
@@ -80,6 +87,25 @@ public class zz_3_agregar extends Fragment {
         imgBB = (ImageView) view.findViewById(R.id.imgBB);
 
         cVPlanta = new ContentValues();
+        viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
+
+        // Observar si hay una planta seleccionada de la búsqueda para auto-rellenar
+        viewModel.getPlantaSeleccionada().observe(getViewLifecycleOwner(), p -> {
+            if (p != null) {
+                eTVulgar.setText(p.getmNobreVulgar());
+                eTObs.setText(p.getmEstado());
+                
+                // Mostrar imágenes actuales para referencia
+                if (p.getmImgAA() != 0) Glide.with(requireContext()).load(p.getmImgAA()).into(imgAA);
+                if (p.getmImgBB() != 0) Glide.with(requireContext()).load(p.getmImgBB()).into(imgBB);
+                
+                // Pre-cargar valores de vinculación
+                cVPlanta.put("Id_en_FUPlanta", p.getmId_en_FUPlanta());
+                cVPlanta.put("Id_en_FUClave", p.getmId_en_FUClave());
+                
+                Log.d("zz_3", "Auto-rellenado con planta: " + p.getmNombreCientifico());
+            }
+        });
 
         //=========================== BOTÓN GUARDAR NUEVA FICHA ============================================
         /*btnSave.setOnClickListener(new View.OnClickListener() {

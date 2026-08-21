@@ -1,114 +1,211 @@
 package com.ajfm.abcd_plantas;
 
+import android.database.sqlite.SQLiteDatabase;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.ajfm.abcd_plantas.modelos.criterioGeneral;
-
+import com.ajfm.abcd_plantas.modelos.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ModeloVision extends ViewModel {
-    //Valores de prueba
-    private MutableLiveData<String> myData = new MutableLiveData<>();
-    public LiveData<String> getMyData() {
-        return myData;
+    public ModeloVision() {
+        // Este log imprimirá la dirección de memoria exacta del ViewModel
+        android.util.Log.d("TEST_VM", "Instancia ViewModel creada: " + System.identityHashCode(this));
     }
-    public void setMyData(String newData) {
-        myData.setValue(newData);
-    }
+    private final MutableLiveData<List<String>> opcionesFiltradas = new MutableLiveData<>();
+    public LiveData<List<String>> getOpcionesFiltradas() { return opcionesFiltradas; }
 
-    //Proporciona los valores para obtener la consuStringIni en el Fragment 2
-    private MutableLiveData<String> MuttextSelectD = new MutableLiveData<>();
-    public void setMuttextSelectD(String newSelectD) { MuttextSelectD.setValue(newSelectD); }
-    public LiveData<String> getMuttextSelectD() { return MuttextSelectD; }
+    private final MutableLiveData<List<String>> generosFiltrados = new MutableLiveData<>();
+    public LiveData<List<String>> getGenerosFiltrados() { return generosFiltrados; }
 
-    private MutableLiveData<String> MuttextSelectF = new MutableLiveData<>();
-    public void setMuttextSelectF(String newSelectF) { MuttextSelectF.setValue(newSelectF); }
-    public LiveData<String> getMuttextSelectF() { return MuttextSelectF; }
+    private final MutableLiveData<List<genero>> allGeneros = new MutableLiveData<>();
+    public LiveData<List<genero>> getAllGeneros() { return allGeneros; }
 
-    private MutableLiveData<String> MuttextSelectG = new MutableLiveData<>();
-    public void setMuttextSelectG(String newSelectG) { MuttextSelectG.setValue(newSelectG); }
-    public LiveData<String> getMuttextSelectG() { return MuttextSelectG; }
+    private final MutableLiveData<planta> plantaSeleccionada = new MutableLiveData<>();
+    public LiveData<planta> getPlantaSeleccionada() { return plantaSeleccionada; }
+    public void setPlantaSeleccionada(planta p) { plantaSeleccionada.setValue(p); }
 
-    private MutableLiveData<String> MuttextSelectE = new MutableLiveData<>();
-    public void setMuttextSelectE(String newSelectE) { MuttextSelectE.setValue(newSelectE); }
-    public LiveData<String> getMuttextSelectE() { return MuttextSelectE; }
+    // Variables de estado
+    private final MutableLiveData<String> muttextSelectD = new MutableLiveData<>("");
+    private final MutableLiveData<String> muttextSelectF = new MutableLiveData<>("");
+    private final MutableLiveData<String> muttextSelectG = new MutableLiveData<>("");
+    private final MutableLiveData<Integer> mutnumSelect = new MutableLiveData<>(0);
+    private final MutableLiveData<Integer> origen = new MutableLiveData<>(0);
+    private final MutableLiveData<String> consuIni = new MutableLiveData<>("");
+    private final MutableLiveData<List<criterioGeneral>> tcritSelect2 = new MutableLiveData<>(new ArrayList<>());
+    private final MutableLiveData<List<Integer>> tfines = new MutableLiveData<>(new ArrayList<>());
 
-    private MutableLiveData<Integer> MutnumSelect = new MutableLiveData<>();
-    public void setMutnumSelect(int newNumSelect) { MutnumSelect.setValue(newNumSelect); }
-    public LiveData<Integer> getMutnumSelect() { return MutnumSelect; }
+    public MutableLiveData<String> pieFig = new MutableLiveData<>("");
+    public MutableLiveData<String> pieLam = new MutableLiveData<>("");
+    public MutableLiveData<Integer> resIdFig = new MutableLiveData<>(0);
+    public MutableLiveData<Integer> resIdLam = new MutableLiveData<>(0);
 
-    //Conserva y podría transmitir los valores de la clasificación actual en Fragment2
-    //por si se cambia de fragment que al volver al F2 siga por donde se quedó
-    private MutableLiveData<List<Integer>> mutfines = new MutableLiveData<>();
-    public LiveData<List<Integer>> getMutfines() { return mutfines; }
-    public void setMutfines(List<Integer> newFines) { mutfines.setValue(newFines); }
-
-    private MutableLiveData<List<criterioGeneral>> mutcriterios = new MutableLiveData<>();
-    public LiveData<List<criterioGeneral>> getMutcriterios() { return mutcriterios; }
-    public void setMutcriterios(List<criterioGeneral> newCriterios) { mutcriterios.setValue(newCriterios); }
-
-    public MutableLiveData<String> pieFig = new MutableLiveData<>();
-    public LiveData<String> getPieFig() { return pieFig; }
-    public void setPieFig(String newPieFig) { pieFig.setValue(newPieFig); }
-
-    public MutableLiveData<String> pieLam = new MutableLiveData<>();
-    public LiveData<String> getPieLam() { return pieLam; }
-    public void setPieLam(String newPieLam) { pieLam.setValue(newPieLam); }
-
-    public MutableLiveData<Integer> resIdFig = new MutableLiveData<>();
-    public LiveData<Integer> getResIdFig() { return resIdFig; }
-    public void setresIdFig(Integer newResIdFig) { resIdFig.setValue(newResIdFig); }
-
-    public MutableLiveData<Integer> resIdLam = new MutableLiveData<>();
-    public LiveData<Integer> getResIdLam() { return resIdLam;}
-    public void setresIdLam(Integer newFileLam) { resIdLam.setValue(newFileLam); }
-
-    public MutableLiveData<Integer> origen = new MutableLiveData<>();
+    // Getters
+    public LiveData<String> getmuttextSelectD() { return muttextSelectD; }
+    public LiveData<String> getmuttextSelectF() { return muttextSelectF; }
+    public LiveData<String> getmuttextSelectG() { return muttextSelectG; }
+    public LiveData<Integer> getmutnumSelect() { return mutnumSelect; }
     public LiveData<Integer> getOrigen() { return origen; }
-    public void setOrigen(Integer newOrigen) { origen.setValue(newOrigen); }
-
-    public MutableLiveData<String> consuIni = new MutableLiveData<>();
     public LiveData<String> getConsuIni() { return consuIni; }
-    public void setConsuIni(String newConsuIni) { consuIni.setValue(newConsuIni); }
-
-    public MutableLiveData<List<criterioGeneral>> tcritSelect2 = new MutableLiveData<>();
     public LiveData<List<criterioGeneral>> getTcritSelect2() { return tcritSelect2; }
-    public void setTcritSelect2(List<criterioGeneral> newTcritSelect2) { tcritSelect2.setValue(newTcritSelect2); }
-
-    public MutableLiveData<List<Integer>> tfines = new MutableLiveData<>();
     public LiveData<List<Integer>> gettfines() { return tfines; }
-    public void settfines(List<Integer> newTfines) { tfines.setValue(newTfines); }
+    public LiveData<String> getPieFig() { return pieFig; }
+    public LiveData<String> getPieLam() { return pieLam; }
+    public LiveData<Integer> getResIdFig() { return resIdFig; }
+    public LiveData<Integer> getResIdLam() { return resIdLam; }
 
-    // Nuevos LiveData para carga asíncrona en zz_2_clave_clasificar
-    private MutableLiveData<List<criterioGeneral>> criteriosCargados = new MutableLiveData<>();
-    public LiveData<List<criterioGeneral>> getCriteriosCargados() { return criteriosCargados; }
+    // Setters
+    public void setmuttextSelectD(String v) { muttextSelectD.setValue(v); }
+    public void setmuttextSelectF(String v) { muttextSelectF.setValue(v); }
+    public void setmuttextSelectG(String v) { muttextSelectG.setValue(v); }
+    public void setmutnumSelect(int v) { mutnumSelect.setValue(v); }
+    public void setOrigen(int v) { origen.setValue(v); }
+    public void setConsuIni(String v) { consuIni.setValue(v); }
+    public void setTcritSelect2(List<criterioGeneral> v) { tcritSelect2.setValue(v); }
+    public void settfines(List<Integer> v) { tfines.setValue(v); }
+    public void setPieFig(String v) { pieFig.setValue(v); }
+    public void setPieLam(String v) { pieLam.setValue(v); }
+    public void setresIdFig(int v) { resIdFig.setValue(v); }
+    public void setresIdLam(int v) { resIdLam.setValue(v); }
+    public void setAllGeneros(List<genero> v) { allGeneros.setValue(v); }
 
-    public void cargarCriteriosAsync(android.database.sqlite.SQLiteDatabase db, String consulta, android.content.Context context) {
+    public void obtenerOpcionesAsync(int t, String division) {
         new Thread(() -> {
-            List<criterioGeneral> allCG = new ArrayList<>();
-            try {
-                android.database.Cursor cG = db.rawQuery(consulta, null);
-                if (cG != null && cG.moveToFirst()) {
-                    while (!cG.isAfterLast()) {
-                        criterioGeneral critGen = new criterioGeneral(
-                                cG.getInt(0), cG.getInt(1), cG.getInt(2),
-                                cG.getInt(3), cG.getString(4), cG.getString(5), cG.getString(6),
-                                cG.getString(7), cG.getString(8), cG.getInt(9), cG.getString(10),
-                                cG.getInt(11), cG.getString(12), cG.getString(13), cG.getString(14),
-                                cG.getString(15), cG.getInt(16), cG.getInt(17));
-                        allCG.add(critGen);
-                        cG.moveToNext();
+            List<String> resList = new ArrayList<>();
+            PlantasRepository repo = PlantasRepository.getInstance();
+            Log.d("vm", "obtenerOpcionesAsync: t=" + t + ", div=" + division);
+            
+            switch (t) {
+                case 16: case 17: case 48: case 49:
+                    for (familia_unificada fu : repo.allFamUnificadas) { resList.add(fu.getFamili1()); }
+                    break;
+                case 19: case 21: case 25: case 51: case 53: case 57:
+                    for (familia_unificada fu : repo.allFamUnificadas) { 
+                        if (division != null && division.equalsIgnoreCase(fu.getClava_estado())) resList.add(fu.getFamili1()); 
                     }
-                    cG.close();
-                }
-            } catch (Exception e) {
-                android.util.Log.d("error", "Error en cargarCriteriosAsync: " + e.toString());
+                    break;
+                case 32: case 33:
+                    for (IdsGenero g : repo.allGenerosUnic) resList.add(g.getNombreGenero());
+                    break;
+                case 35: case 37: case 41:
+                    for (IdsGenero g : repo.allGenerosUnic) {
+                        if (division != null && division.equalsIgnoreCase(g.getNombreGrupo())) resList.add(g.getNombreGenero());
+                    }
+                    break;
             }
-            criteriosCargados.postValue(allCG);
+            Log.d("vm", "Posteando " + resList.size() + " opciones");
+            opcionesFiltradas.postValue(resList);
         }).start();
     }
 
+    public void obtenerGenerosPorFamiliaAsync(String nombreFamilia) {
+        new Thread(() -> {
+            List<String> resList = new ArrayList<>();
+            PlantasRepository repo = PlantasRepository.getInstance();
+            int fuId = 0;
+            for (familia_unificada fu : repo.allFamUnificadas) {
+                if (fu.getFamili1().equalsIgnoreCase(nombreFamilia) || fu.getFamili2().equalsIgnoreCase(nombreFamilia)) {
+                    fuId = fu.getId_FUClav(); break;
+                }
+            }
+            if (fuId != 0) {
+                for (IdsGenero g : repo.allGenerosUnic) { if (g.getId_Familia() == fuId) resList.add(g.getNombreGenero()); }
+            }
+            generosFiltrados.postValue(resList);
+        }).start();
+    }
+
+    public void cargarCriteriosAsync(SQLiteDatabase db, String q, android.content.Context ctx) {
+        new Thread(() -> {
+            List<criterioGeneral> list = new ArrayList<>();
+            try {
+                android.database.Cursor c = db.rawQuery(q, null);
+                if (c.moveToFirst()) { do { list.add(new criterioGeneral(c.getInt(0), c.getInt(1), c.getInt(2), c.getInt(3), c.getString(4), c.getString(5), c.getString(6), c.getString(7), c.getString(8), c.getInt(9), c.getString(10), c.getInt(11), c.getString(12), c.getString(13), c.getString(14), c.getString(15), c.getInt(16), c.getInt(17))); } while (c.moveToNext()); }
+                c.close();
+            } catch(Exception e) {}
+            criteriosCargados.postValue(list);
+        }).start();
+    }
+
+    private final MutableLiveData<List<criterioGeneral>> criteriosCargados = new MutableLiveData<>();
+    public LiveData<List<criterioGeneral>> getCriteriosCargados() { return criteriosCargados; }
+
+    private final MutableLiveData<List<planta>> resultadosBusqueda = new MutableLiveData<>();
+    public LiveData<List<planta>> getResultadosBusqueda() { return resultadosBusqueda; }
+    public void realizarBusquedaAsync(SQLiteDatabase db, String q, android.content.res.Resources r, String pkg) {
+        new Thread(() -> {
+            List<planta> resList = new ArrayList<>();
+            try {
+                android.database.Cursor c = db.rawQuery(q, null);
+                if (c.moveToFirst()) {
+                    do {
+                        String nA = c.getString(11); String nB = c.getString(12);
+                        if (nA != null && nA.length() > 4) nA = nA.substring(0, nA.length() - 4);
+                        if (nB != null && nB.length() > 4) nB = nB.substring(0, nB.length() - 4);
+                        int rA = r.getIdentifier(nA, "drawable", pkg);
+                        int rB = r.getIdentifier(nB, "drawable", pkg);
+                        if (rA == 0) rA = r.getIdentifier("flora/0", "drawable", pkg);
+                        resList.add(new planta(c.getInt(0), c.getInt(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getInt(6), c.getInt(7), c.getInt(8), c.getInt(9), c.getInt(10), c.getString(11), c.getString(12), rA, rB != 0 ? rB : rA, c.getInt(13), c.getString(14), c.getInt(15)));
+                    } while (c.moveToNext());
+                }
+                c.close();
+            } catch(Exception e) {}
+            resultadosBusqueda.postValue(resList);
+        }).start();
+    }
+
+    public interface QueryCallback<T> { void onResult(List<T> res); }
+    public void getFigurasAsync(SQLiteDatabase db, String q, QueryCallback<figura> cb) {
+        new Thread(() -> {
+            List<figura> res = new ArrayList<>();
+            try {
+                android.database.Cursor c = db.rawQuery(q, null);
+                if (c.moveToFirst()) { do { res.add(new figura(c.getInt(0), c.getInt(1), c.getString(2), c.getString(3))); } while (c.moveToNext()); }
+                c.close();
+            } catch(Exception e) {}
+            new Handler(Looper.getMainLooper()).post(() -> cb.onResult(res));
+        }).start();
+    }
+
+    public void getLaminasAsync(SQLiteDatabase db, String q, QueryCallback<lamina> cb) {
+        new Thread(() -> {
+            List<lamina> res = new ArrayList<>();
+            try {
+                android.database.Cursor c = db.rawQuery(q, null);
+                if (c.moveToFirst()) { do { res.add(new lamina(c.getInt(0), c.getInt(1), c.getString(2), c.getString(3), c.getInt(5))); } while (c.moveToNext()); }
+                c.close();
+            } catch(Exception e) {}
+            new Handler(Looper.getMainLooper()).post(() -> cb.onResult(res));
+        }).start();
+    }
+
+    public void getEspeciesUnicasAsync(SQLiteDatabase db, String q, QueryCallback<especiesUnicas> cb) {
+        new Thread(() -> {
+            List<especiesUnicas> res = new ArrayList<>();
+            try {
+                android.database.Cursor c = db.rawQuery(q, null);
+                if (c.moveToFirst()) { do { res.add(new especiesUnicas(c.getLong(0), c.getLong(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getString(6), c.getString(7), c.getString(8), c.getString(9), c.getLong(10), c.getInt(11))); } while (c.moveToNext()); }
+                c.close();
+            } catch(Exception e) {}
+            new Handler(Looper.getMainLooper()).post(() -> cb.onResult(res));
+        }).start();
+    }
+
+    public void getGenerosUnicosAsync(SQLiteDatabase db, String q, QueryCallback<IdsGenero> cb) {
+        new Thread(() -> {
+            List<IdsGenero> res = new ArrayList<>();
+            try {
+                android.database.Cursor c = db.rawQuery(q, null);
+                if (c.moveToFirst()) { do { res.add(new IdsGenero(c.getLong(0), c.getLong(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getString(6), c.getString(7), c.getString(8), c.getLong(9), c.getInt(10))); } while (c.moveToNext()); }
+                c.close();
+            } catch(Exception e) {}
+            new Handler(Looper.getMainLooper()).post(() -> cb.onResult(res));
+        }).start();
+    }
 }

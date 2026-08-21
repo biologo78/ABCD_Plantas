@@ -25,6 +25,9 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import androidx.lifecycle.ViewModelProvider;
+
+import com.ajfm.abcd_plantas.ModeloVision;
 import com.ajfm.abcd_plantas.R;
 import com.ajfm.abcd_plantas.adaptadores.FichaAdaptador;
 import com.ajfm.abcd_plantas.hilos.HiloAbrirBDD2;
@@ -51,6 +54,7 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
     private EditText eT1;
     //private String str;
     private Button btnIr;
+    private ModeloVision viewModel;
 
     public zz_1_Fichas() {
         // Required empty public constructor
@@ -91,16 +95,12 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
             }
         });
 
+        /* 
         if (!consultaGlobal.equals(acero)){
             allPlantasUsar.clear();
-            mAdapter.notifyItemRangeRemoved(0, allPlantasUsar.size());
-            Log.d("concol","ConsultaGlobal: " + consultaGlobal);
-            fichay = realizarBusqueda(consultaGlobal);
-            mRecyclerView.scrollToPosition(allPlantasUsar.size()-1);
-            Objects.requireNonNull(mRecyclerView.getLayoutManager()).scrollToPosition(allPlantasUsar.size()-1);
-        } else {
-            Log.d("error", "He recibido la cadena de consulta vacía");
-        }
+            ...
+        } 
+        */
 
         // Inflate the layout for this fragment
         Log.d("onde", "Salgo en onCreateView zz_1");
@@ -113,6 +113,8 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
         super.onViewCreated(view, savedInstanceState);
         Log.d("onde", "Entro en onViewCreated zz_1");
 
+        viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
+
         mRecyclerView = (RecyclerView) view.findViewById(R.id.recyclerV);
         mlayoutManager = new LinearLayoutManager(getContext());
         mRecyclerView.setLayoutManager(mlayoutManager);
@@ -120,6 +122,24 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
         mRecyclerView.setAdapter(mAdapter);
         mAdapter.setOnItemClickListener(this);
         mRecyclerView.setItemAnimator(new DefaultItemAnimator());
+
+        viewModel.getResultadosBusqueda().observe(getViewLifecycleOwner(), plantas -> {
+            allPlantasUsar.clear();
+            allPlantasUsar.addAll(plantas);
+            mAdapter.notifyDataSetChanged();
+            
+            String info = "Hay " + allPlantasUsar.size() + " fichas";
+            tV2.setText(info);
+            
+            if (plantas.isEmpty()) {
+                Toast.makeText(getContext(),"No hay fichas de esa familia",Toast.LENGTH_LONG).show();
+            }
+        });
+
+        if (!consultaGlobal.equals(acero)){
+            Log.d("concol","ConsultaGlobal: " + consultaGlobal);
+            viewModel.realizarBusquedaAsync(todasPlantas, consultaGlobal, getResources(), getActivity().getPackageName());
+        }
 
         Log.d("onde", "Salgo en onViewCreated zz_1");
     }
@@ -135,116 +155,11 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
         Log.d("onde", "Salgo en onResume zz_1 --------------------------------------");
 
     }
+    /* 
     public int realizarBusqueda(String consulta0) {
-        List<planta> allPlants = new ArrayList<>();
-
-        HiloAbrirBDD2 hilo2 = new HiloAbrirBDD2(todasPlantas, consulta0, getContext());
-        Log.d("trozo", "Realizar busqueda: " + consulta0);
-        try {
-            hilo2.start();
-            //Esperando a que termine el hilo2 ==========================================================
-            int imas = 0;
-            while (hilo2.getState() != Thread.State.TERMINATED) {
-                if (imas == 0) {
-                    imas = 1;
-                } else {
-                    imas = 0;
-                }
-            }
-        } catch (Exception e) {
-            Toast.makeText(getContext(), "Error al abrir Planta " + e.toString(), Toast.LENGTH_LONG).show();
-            Log.d("error", "Error1 al abrir Planta " + e.toString() + " Cause. " + e.getCause().toString());
-        }
-
-        todasPlantas = hilo2.getDb_3();
-        Cursor tPlCur = hilo2.getD();
-        if (tPlCur.getCount() > 0) {
-            tPlCur.moveToFirst();
-            int cols = tPlCur.getColumnCount();
-            int recuento = 0;
-            Log.d("planta", " Hay " + tPlCur.getCount() + " registros, con  " + tPlCur.getColumnCount() + " columnas");
-
-            while (!tPlCur.isAfterLast()) {
-                int resIDAA = -1;
-                int resIDBB = -1;
-                String nombreAA = "";
-                String nombreBB = "";
-
-                try {
-                    nombreAA = tPlCur.getString(11);
-                    int largo = nombreAA.length() - 4;
-                    nombreAA = nombreAA.substring(0, largo);
-
-                    nombreBB = tPlCur.getString(12);
-                    largo = nombreBB.length() - 4;
-                    nombreBB = nombreBB.substring(0, largo);
-
-                    resIDAA = getResources().getIdentifier(nombreAA, "drawable", getActivity().getPackageName());
-                    resIDBB = getResources().getIdentifier(nombreBB, "drawable", getActivity().getPackageName());
-
-                    if (resIDAA == 0) {
-                        nombreAA = "pexels_gabby_k_6373491";
-                        nombreBB = "pexels_angela_roma_7319326";
-
-                        resIDAA = getResources().getIdentifier(nombreAA, "drawable", null);
-                        resIDBB = getResources().getIdentifier(nombreBB, "drawable", null);
-                    }
-
-                    Log.d("buble", "0 - Id_auto --> " + tPlCur.getInt(0) );
-                    Log.d("buble", "1 - Id      --> " + tPlCur.getInt(1) );
-                    Log.d("buble", "2 - N.cient --> " + tPlCur.getString(2) );
-                    Log.d("buble", "3 - N.vulg  --> " + tPlCur.getString(3) );
-                    Log.d("buble", "4 - Familia --> " + tPlCur.getString(4) );
-                    Log.d("buble", "5 - Grupo   --> " + tPlCur.getString(5) );
-                    Log.d("buble", "6 - l.cien  --> " + tPlCur.getInt(6) );
-                    Log.d("buble", "7 - e.cien  --> " + tPlCur.getInt(7) );
-                    Log.d("buble", "8 - l.vul   --> " + tPlCur.getInt(8) );
-                    Log.d("buble", "9 - e.vul   --> " + tPlCur.getInt(9) );
-                    Log.d("buble", "10- l.famil --> " + tPlCur.getInt(10) );
-                    Log.d("buble", "11- Foto_AA --> " + tPlCur.getString(11) );
-                    Log.d("buble", "12- Foto_BB --> " + tPlCur.getString(12) );
-                    Log.d("buble", "  - ResIDAA --> " + resIDAA);
-                    Log.d("buble", "  - resIDBB --> " + resIDBB);
-                    Log.d("buble", "13- FUClave --> " + tPlCur.getInt(13) );
-                    Log.d("buble", "14- Estado  --> " + tPlCur.getString(14) );
-                    Log.d("buble", "15- FUPlanta--> " + tPlCur.getInt(15) );
-
-                    planta newPlanta = new planta(tPlCur.getInt(0), tPlCur.getInt(1), tPlCur.getString(2),
-                            tPlCur.getString(3), tPlCur.getString(4), tPlCur.getString(5),
-                            tPlCur.getInt(6), tPlCur.getInt(7), tPlCur.getInt(8),
-                            tPlCur.getInt(9), tPlCur.getInt(10), tPlCur.getString(11),
-                            tPlCur.getString(12), resIDAA, resIDBB, tPlCur.getInt(13),
-                            tPlCur.getString(14), tPlCur.getInt(15));
-                    allPlants.add(newPlanta);
-
-                } catch (Exception e) {
-
-                    Log.d("planta", " Error en getIdentifier de " + nombreAA +
-                            " o " + nombreBB + " error e:" + e.toString());
-                }
-                tPlCur.moveToNext();
-            }
-        } else {
-            Toast.makeText(getContext(), "No hay registros", Toast.LENGTH_SHORT).show();
-            Log.d("error", "Error en hilo2 no hay registros");
-        }
-
-        int incluir = 0;
-        allPlantasUsar.clear();
-        mAdapter.notifyDataSetChanged();
-        if (allPlants.size() > 0) {
-            for (planta p : allPlants) {
-                allPlantasUsar.add(p);
-                mAdapter.notifyItemInserted(incluir);
-                incluir++;
-            }
-
-            //mRecyclerView.scrollToPosition(0);
-        } else {
-            Toast.makeText(getContext(),"No hay fichas de esa familia",Toast.LENGTH_LONG).show();
-        }
-        return incluir;
+        ...
     }
+    */
 
     @Override
     public void onPause() {

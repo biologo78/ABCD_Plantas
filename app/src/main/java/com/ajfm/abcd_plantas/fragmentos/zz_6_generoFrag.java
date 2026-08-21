@@ -1,7 +1,6 @@
 package com.ajfm.abcd_plantas.fragmentos;
 
 import static com.ajfm.abcd_plantas.MainActivity.tabLayout;
-import static com.ajfm.abcd_plantas.SplashActivity.allGeneros;
 import static com.ajfm.abcd_plantas.SplashActivity.idFamiliaGlobalClave;
 import static com.ajfm.abcd_plantas.SplashActivity.nombGeneroGlobal;
 
@@ -17,10 +16,12 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentContainerView;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ajfm.abcd_plantas.ModeloVision;
 import com.ajfm.abcd_plantas.R;
 import com.ajfm.abcd_plantas.adaptadores.AdaptadorGenero;
 import com.ajfm.abcd_plantas.modelos.genero;
@@ -42,6 +43,7 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
     //private IReceptor receptor3;
     private TextView tV3;
     private FragmentContainerView fragment_container_view_tag;
+    private ModeloVision viewModel;
 
     public zz_6_generoFrag() {
 
@@ -84,15 +86,7 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
     public void onStart() {
         super.onStart();
         Log.d("onde", "Entro en onStart zz_3");
-        hallados = obtenerGeneros(idFamiliaGlobalClave);
-        /*requireActivity().getSupportFragmentManager().setFragmentResultListener("key3", this, new FragmentResultListener() {
-            @Override
-            public void onFragmentResult(@NonNull String requestKey, @NonNull Bundle result) {
-                int faml = result.getInt("idFamilia");
-                Toast.makeText(getContext(), "Recibido de FragmentManager correcto, con key3 y list(idFamilia)= " + faml, Toast.LENGTH_SHORT).show();
-                hallados = obtenerGeneros(faml);
-            }
-        });*/
+        // Se cargará a través del observador en onViewCreated
         Log.d("onde", "Salgo en onStart zz_3");
     }
 
@@ -100,6 +94,8 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         Log.d("onde", "Entro en onViewCreated zz_3");
+        
+        viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
 
         ll03 = view.findViewById(R.id.ll03);
         ll03.setVisibility(View.INVISIBLE);
@@ -132,6 +128,10 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
         gAdapterG = new AdaptadorGenero(hallados);
         gRecyclerViewG.setAdapter(gAdapterG);
         gAdapterG.setOnItemClickListener(this);
+
+        viewModel.getAllGeneros().observe(getViewLifecycleOwner(), generos -> {
+            obtenerGeneros(idFamiliaGlobalClave, generos);
+        });
 
         int hay = hallados.size();
         if (hay>0){
@@ -168,17 +168,19 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
         }
         Log.d("onde", "Salgo en onItemClick zz_3");
     }
-    private List<genero> obtenerGeneros(int fimili) {
+    private List<genero> obtenerGeneros(int fimili, List<genero> todosGeneros) {
         Log.d("onde", "Entro en obtenerGeneros zz_3");
         List<genero> hallando = new ArrayList<>();
         int genes = 0;
-        for (genero egen : allGeneros) {
-            if (egen.getgId_en_FUClave() == (fimili)) {
-                hallando.add(egen);
-                genes++;
-                Log.d("genero", "Hallado genero " + genes + "  " + egen.getgGenero() + " " + egen.getGespecie());
+        if (todosGeneros != null) {
+            for (genero egen : todosGeneros) {
+                if (egen.getgId_en_FUClave() == (fimili)) {
+                    hallando.add(egen);
+                    genes++;
+                }
             }
         }
+        hallados = hallando;
         int hay = hallando.size();
         if (hay > 0) {
             gAdapterG = new AdaptadorGenero(hallando);
@@ -236,108 +238,4 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
         Log.d("onde", "Salgo en onDestroy zz_3");
 
     }
-
-    /* private List<planta> obtenerSpinados(String consCr){
-        List<planta> allPlants = new ArrayList<>();
-
-        HiloAbrirBDD2 hilo2 = new HiloAbrirBDD2(todasPlantas, consCr, getContext());
-        Log.d("trozo", "Realizar busqueda: " + consCr);
-        try {
-            hilo2.start();
-            //Esperando a que termine el hilo2 ==========================================================
-            int imas = 0;
-            while (hilo2.getState() != Thread.State.TERMINATED) {
-                if (imas == 0) {
-                    imas = 1;
-                } else {
-                    imas = 0;
-                }
-            }
-        } catch (Exception e) {
-            Toast.makeText(getContext(), "Error al abrir Planta " + e.toString(), Toast.LENGTH_LONG).show();
-            Log.d("error", "Error1 al abrir Planta " + e.toString() + " Cause. " + e.getCause().toString());
-        }
-
-        todasPlantas = hilo2.getDb_3();
-        Cursor tPlCur = hilo2.getD();
-
-        if (tPlCur.getCount() > 0) {
-            //tV1.setText(Integer.toString(tPlCur.getCount()));
-            tPlCur.moveToFirst();
-            int cols = tPlCur.getColumnCount();
-            int recuento = 0;
-            Log.d("planta", " Hay " + tPlCur.getCount() + " registros, con  " + tPlCur.getColumnCount() + " columnas");
-
-            while (!tPlCur.isAfterLast()) {
-                int resIDAA = -1;
-                int resIDBB = -1;
-                String nombreAA = "";
-                String nombreBB = "";
-
-                try {
-                    nombreAA = tPlCur.getString(10);
-                    int largo = nombreAA.length() - 4;
-                    nombreAA = nombreAA.substring(0, largo);
-
-                    nombreBB = tPlCur.getString(11);
-                    largo = nombreBB.length() - 4;
-                    nombreBB = nombreBB.substring(0, largo);
-
-                    resIDAA = getResources().getIdentifier(nombreAA, "drawable", null);
-                    resIDBB = getResources().getIdentifier(nombreBB, "drawable", null);
-
-                    if (resIDAA == 0) {
-                        nombreAA = "pexels_markus_winkler_19867368";
-                        nombreBB = "pexels_markus_winkler_19867368";
-
-                        resIDAA = getResources().getIdentifier(nombreAA, "drawable", null);
-                        resIDBB = getResources().getIdentifier(nombreBB, "drawable", null);
-                    }
-
-                    planta newPlanta = new planta(tPlCur.getInt(0), tPlCur.getString(1),
-                            tPlCur.getString(2), tPlCur.getString(3), tPlCur.getString(4),
-                            tPlCur.getInt(5), tPlCur.getInt(6), tPlCur.getInt(7),
-                            tPlCur.getInt(8), tPlCur.getInt(9), tPlCur.getString(10),
-                            tPlCur.getString(11), resIDAA, resIDBB, tPlCur.getInt(12));
-                    allPlants.add(newPlanta);
-                    Log.d("planta", newPlanta.toString());
-                } catch (Exception e) {
-
-                    Log.d("planta", " Error en getIdentifier de " + nombreAA +
-                            " o " + nombreBB + " error e:" + e.toString());
-                }
-                tPlCur.moveToNext();
-            }
-        } else {
-            Toast.makeText(getContext(), "No hay registros", Toast.LENGTH_SHORT).show();
-            Log.d("error", "Error en hilo2 no hay registros");
-        }
-        return allPlants;
-    }*/
-
-   /* @Override
-    public void onResume() {
-        super.onResume();
-        String recibido;
-        if ((receptor3.getData() != null)&& !(receptor3.getData().equals(""))){
-            recibido = receptor3.getData();
-            try {
-                int rec = Integer.parseInt(recibido);
-                obtenerGeneros(rec);
-            } catch (Exception e){
-                Log.d("error", "He recibido " + recibido + "(texto) en lugar del id de la familia, ¿Vengo a zz_4_ con el nombre de ungénero? ");
-            }
-
-        } else {
-            recibido = "Familia ";
-        }
-        tV3.setText(recibido);
-    }*/
-
-    /*@Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-        emisor3 = (IRemitente) context;
-        receptor3 = (IReceptor) context;
-    }*/
 }

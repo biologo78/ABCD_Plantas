@@ -7,7 +7,6 @@
     android:background="@color/celestin"
     tools:context=".fragmentos.zz_0_Inicio_clasificar">
 
-    <!-- TODO: Update blank fragment layout -->
     <TextView
         android:id="@+id/tV11_1"
         style="@style/Widget.AppCompat.Button"
@@ -27,88 +26,86 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <LinearLayout
-        android:id="@+id/llH1"
+        android:id="@+id/llMode"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="1dp"
+        android:layout_marginTop="8dp"
         android:orientation="horizontal"
-        app:layout_constraintBottom_toTopOf="@+id/rGroup"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tV11_1"
-        app:layout_constraintVertical_bias="0">
+        android:padding="5dp"
+        app:layout_constraintTop_toBottomOf="@+id/tV11_1">
 
         <CheckBox
             android:id="@+id/chkD"
-            android:layout_width="wrap_content"
+            android:layout_width="58dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:focusable="auto"
-            android:text="@string/division" />
+            android:layout_weight="0.5"
+            android:text="@string/division"
+            android:textColor="@color/black" />
 
-        <CheckBox
-            android:id="@+id/chkF"
+        <RadioGroup
+            android:id="@+id/rgMainMode"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/familia" />
+            android:orientation="horizontal">
 
-        <CheckBox
-            android:id="@+id/chkG"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/genero" />
+            <RadioButton
+                android:id="@+id/rbFam"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/familia"
+                android:textColor="@color/black" />
+
+            <RadioButton
+                android:id="@+id/rbGen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/genero"
+                android:textColor="@color/black" />
+        </RadioGroup>
     </LinearLayout>
 
     <RadioGroup
         android:id="@+id/rGroup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:background="@color/cel_claro"
         android:orientation="horizontal"
-        android:paddingStart="2dp"
-        android:paddingEnd="2dp"
-        android:tooltipText="División"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.1"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/llH1">
+        android:padding="2dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/llMode">
 
         <RadioButton
             android:id="@+id/rB1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/pteridophyta" />
-
+            android:text="@string/pteridophyta"
+            android:textColor="@color/black" />
 
         <RadioButton
             android:id="@+id/rB2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/gymnosperma" />
+            android:text="@string/gymnosperma"
+            android:textColor="@color/black" />
 
         <RadioButton
             android:id="@+id/rB3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/angiosperma" />
-
+            android:text="@string/angiosperma"
+            android:textColor="@color/black" />
     </RadioGroup>
-
-
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="92dp"
+        android:layout_marginTop="16dp"
         android:text="@string/limpiar"
-        android:layout_marginTop="32dp"
+        app:layout_constraintEnd_toStartOf="@+id/btn6"
+        app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/rGroup" />
 
@@ -116,44 +113,35 @@
         android:id="@+id/btn6"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginStart="16dp"
         android:text="@string/buscar"
-        app:layout_constraintEnd_toEndOf="@+id/rGroup"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/btn2"
-        app:layout_constraintTop_toBottomOf="@+id/rGroup" />
-
+        app:layout_constraintTop_toTopOf="@+id/btn2" />
 
     <LinearLayout
         android:id="@+id/llH2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@color/cel_claro"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="10dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn2"
-        >
+        android:background="@color/cel_claro"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/btn2">
 
         <EditText
             android:id="@+id/etFam"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autofillHints="Familias"
             android:hint="@string/familias"
-            android:inputType="text"
-            android:labelFor="@+id/spin0"
-            />
+            android:inputType="text" />
 
         <Spinner
             android:id="@+id/spin0"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="5dp"
-            android:layout_marginEnd="5dp"
-            android:dropDownSelector="@drawable/ic_action_name_redondo"
             android:minHeight="48dp"
             android:prompt="@string/elegir_fam"
             android:spinnerMode="dialog" />
@@ -163,30 +151,25 @@
         android:id="@+id/llH3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@color/verde_limon_1"
         android:layout_marginStart="10dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="10dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:background="@color/verde_limon_1"
+        android:orientation="vertical"
+        android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@+id/llH2">
 
         <EditText
             android:id="@+id/etGen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:autofillHints="Géneros"
             android:hint="@string/g_neros"
-            android:inputType="text"
-            android:labelFor="@+id/spin1"
-            />
+            android:inputType="text" />
 
         <Spinner
             android:id="@+id/spin1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:dropDownSelector="@drawable/ic_action_name_redondo"
             android:minHeight="48dp"
             android:prompt="@string/elegir_gen"
             android:spinnerMode="dialog" />
@@ -198,10 +181,12 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="5dp"
         android:layout_marginEnd="5dp"
-        android:layout_marginBottom="5dp"
+        android:layout_marginBottom="16dp"
         android:text="@string/empezar"
         android:textSize="16sp"
+
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
