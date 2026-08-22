@@ -45,7 +45,7 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
     private Button btnStart, btnBack;
 
     private int nS = 0;
-    private String tD , tF , tG ;
+    private String tD = "", tF = "", tG = "";
     private ScrollView scr2, scr1;
     private ModeloVision viewModel;
     private int origen;
@@ -85,18 +85,28 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
         tV31.setVisibility(View.GONE);
         tV32.setVisibility(View.GONE);
         
-        tV11.setOnClickListener(v -> clickado1());
-        tV21.setOnClickListener(v -> clickado3());
+        tV11.setClickable(true);
+        tV11.setFocusable(true);
+        tV21.setClickable(true);
+        tV21.setFocusable(true);
+        tV12.setClickable(true);
+        tV12.setFocusable(true);
+        tV22.setClickable(true);
+        tV22.setFocusable(true);
+        tV11.setOnClickListener(v -> {clickado1();});
+        tV12.setOnClickListener(v -> {clickado1();});
+        tV21.setOnClickListener(v -> {clickado3();});
+        tV22.setOnClickListener(v -> {clickado3();});
         tV31.setOnClickListener(v -> { myViewPager2.setCurrentItem(2); });
-        tV32.setOnClickListener(v -> { myViewPager2.setCurrentItem(2); });
+        tV32.setOnClickListener(v -> { myViewPager2.setCurrentItem(3); });
 
         btnStart.setOnClickListener(v -> reinicioAtras());
         btnBack.setOnClickListener(v -> retroceso4());
 
-        Log.d("VM_DBG", "zz_2 onViewCreated vm=" + System.identityHashCode(viewModel) + " currentValue=" + viewModel.getmuttextSelectD().getValue());
-        viewModel.getmuttextSelectD().observe(getViewLifecycleOwner(), val -> { tD = val; Log.d("VM_DBG","zz_2 observer D="+val); });
-        viewModel.getmuttextSelectF().observe(getViewLifecycleOwner(), val -> { tF = val; Log.d("VM_DBG","zz_2 observer F="+val); });
-        viewModel.getmuttextSelectG().observe(getViewLifecycleOwner(), val -> { tG = val; Log.d("VM_DBG","zz_2 observer G="+val); });
+        Log.d("VM_DBG", "zz_2 onViewCreated vm=" + System.identityHashCode(viewModel) + " currentValue=" + safeText(viewModel.getmuttextSelectD().getValue(), ""));
+        viewModel.getmuttextSelectD().observe(getViewLifecycleOwner(), val -> { tD = safeText(val, ""); Log.d("VM_DBG","zz_2 observer D="+tD); });
+        viewModel.getmuttextSelectF().observe(getViewLifecycleOwner(), val -> { tF = safeText(val, ""); Log.d("VM_DBG","zz_2 observer F="+tF); });
+        viewModel.getmuttextSelectG().observe(getViewLifecycleOwner(), val -> { tG = safeText(val, ""); Log.d("VM_DBG","zz_2 observer G="+tG); });
         viewModel.getmutnumSelect().observe(getViewLifecycleOwner(), val -> { nS = val; Log.d("VM_DBG","zz_2 observer nS="+val); });
         viewModel.getOrigen().observe(getViewLifecycleOwner(), val -> { origen = val != null ? val : 2; Log.d("VM_DBG","zz_2 observer origen="+origen); });
 
@@ -109,14 +119,50 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
                 actualizarInterfazCriterios();
             }
         });
-        String tpollas = viewModel.getmuttextSelectD().getValue();
-        Log.d("seguir",tpollas + " tD:" + tD + " tF:" + tF + " tG:" + tG + " nS:" + nS + " origen:" + origen +
+
+        String resumen = "zz_2=================================" +
+                "\nDivisión D: " + safeText(tD, "Desde cero") +
+                "\nFamilia F: " + safeText(tF, "Sin familia seleccionada") +
+                "\nGénero G: " + safeText(tG, "Sin género seleccionado") +
+                "\nnSel: " + nS +
+                "\norigen: " + origen +
+                "\nfines: " + fines.size() +
+                "\ncriterios: " + allCriterios.size() +
+                "\ncritSelectos2: " + critSelectos2.size() +
+                "\nzz_2=================================";
+
+        Log.d("comprobar", "resumen=" + resumen);
+        Log.d("seguir", "tD:" + tD + " tF:" + tF + " tG:" + tG + " nS:" + nS + " origen:" + origen +
                 " fines:" + fines + " all Criterios." + allCriterios.size());
+    }
+
+    private String safeText(String value, String fallback) {
+        if (value == null || value.trim().isEmpty()) {
+            return fallback;
+        }
+        return value;
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        String tpollas = safeText(viewModel.getmuttextSelectD().getValue(), "");
+
+        String resumen = "zz_2=================================" +
+                "\nDivisión D: " + safeText(tD, "Desde cero") +
+                "\nFamilia F: " + safeText(tF, "Sin familia seleccionada") +
+                "\nGénero G: " + safeText(tG, "Sin género seleccionado") +
+                "\nnSel: " + nS +
+                "\norigen: " + origen +
+                "\nfines: " + fines.size() +
+                "\ncriterios: " + allCriterios.size() +
+                "\ncritSelectos2: " + critSelectos2.size() +
+                "\ngetmuttextSelectD: " + tpollas +
+                "\nzz_2=================================";
+
+        Log.d("comprobar", "resumen=" + resumen);
+
+
         if (origen == 0 || critSelectos2.isEmpty()) {
             consuStringIni = recuperarCadenaAjustada(nS, tD, tF, tG);
         } else {
@@ -232,29 +278,34 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
         if (idx + 1 >= allCriterios.size()) return;
         criterioGeneral c1 = allCriterios.get(idx);
         criterioGeneral c2 = allCriterios.get(idx + 1);
-        tV11.setText(c1.getCriterio()); tV12.setText(c1.getDestino()); tV11.setTag(idx);
-        tV21.setText(c2.getCriterio()); tV22.setText(c2.getDestino()); tV21.setTag(idx + 1);
+        tV11.setText(c1.getCriterio());
+        tV12.setText(c1.getDestino());
+        tV11.setTag(idx);
+        tV21.setText(c2.getCriterio());
+        tV22.setText(c2.getDestino());
+        tV21.setTag(idx + 1);
     }
 
     private String recuperarCadenaAjustada(int n, String d, String f, String g) {
         if (n == 0) return "select * from AAAA_Clave_general_4 where jerarquia < 0 order by Id";
-        
         // Si hay un género seleccionado (bit 32), empezamos por el género
         if ((n & 32) != 0 && g != null && !g.isEmpty()) {
             return "select * from AAAA_Clave_general_4 where Observaciones like '%" + g + "%' order by Id";
         }
-        
         // Si hay una familia seleccionada (bit 16), empezamos por la familia
         if ((n & 16) != 0 && f != null && !f.isEmpty()) {
             return "select * from AAAA_Clave_general_4 where Observaciones like '%" + f + "%' order by Id";
         }
-
+        if ((((n & 2) != 0) || ((n & 4) != 0) || ((n & 8) != 0)) && d != null && !d.isEmpty()){
+            return "select * from AAAA_Clave_general_4 where Grupo like '%" + d + "%' order by Id";
+        }
         // Caso por defecto (Divisiones o General)
         return "select * from AAAA_Clave_general_4 where jerarquia < 0 order by Id";
     }
 
     private void reinicioAtras() {
-        critSelectos2.clear(); fines.clear();
+        critSelectos2.clear();
+        fines.clear();
         myViewPager2.setCurrentItem(0);
     }
 

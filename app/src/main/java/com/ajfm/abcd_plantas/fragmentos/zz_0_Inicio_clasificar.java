@@ -10,6 +10,7 @@ import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -61,6 +62,12 @@ public class zz_0_Inicio_clasificar extends Fragment {
         viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        syncUiFromViewModel();
+    }
+
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -102,6 +109,12 @@ public class zz_0_Inicio_clasificar extends Fragment {
         spnDiv.setAdapter(adapterDiv);
     }
 
+    private void updateSelectorVisibility(boolean showDivision, boolean showFamily, boolean showGenre) {
+        llH1.setVisibility(showDivision ? VISIBLE : GONE);
+        llH2.setVisibility(showFamily ? VISIBLE : GONE);
+        llH3.setVisibility(showGenre ? VISIBLE : GONE);
+    }
+
     private void setupListeners() {
         rbGroup.setOnCheckedChangeListener((group, checkedId) -> {
             textSelectD = "";
@@ -113,21 +126,15 @@ public class zz_0_Inicio_clasificar extends Fragment {
             if (checkedId == R.id.rbDiv) {
                 setupDivisionSpinner();
                 etDiv.setHint("Elige una División");
-                llH1.setVisibility(VISIBLE);
-                llH2.setVisibility(GONE);
-                llH3.setVisibility(GONE);
+                updateSelectorVisibility(true, false, false);
                 viewModel.obtenerOpcionesAsync(1, null);
             } else if (checkedId == R.id.rbFam) {
                 etFam.setHint("Escriba para filtrar Familias");
-                llH1.setVisibility(GONE);
-                llH2.setVisibility(VISIBLE);
-                llH3.setVisibility(GONE);
+                updateSelectorVisibility(false, true, false);
                 viewModel.obtenerOpcionesAsync(16, null);
             } else if (checkedId == R.id.rbGen) {
                 etGen.setHint("Escriba para filtrar Géneros");
-                llH1.setVisibility(GONE);
-                llH2.setVisibility(GONE);
-                llH3.setVisibility(VISIBLE);
+                updateSelectorVisibility(false, false, true);
                 viewModel.obtenerOpcionesAsync(32, null);
             }
         });
@@ -136,6 +143,7 @@ public class zz_0_Inicio_clasificar extends Fragment {
         spnDiv.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Log.d("VM_DBG","zz_0 spnDiv onItemSelected pos="+position+" vm="+System.identityHashCode(viewModel));
                 if (position == 0) {
                     textSelectD = "";
                     setFamilyAdapter(new ArrayList<>());
@@ -144,13 +152,16 @@ public class zz_0_Inicio_clasificar extends Fragment {
                 }
 
                 textSelectD = (String) spnDiv.getItemAtPosition(position);
+                Log.d("VM_DBG","zz_0 spnDiv selected='"+textSelectD+"'");
                 textSelectF = "";
                 textSelectG = "";
                 setGenreAdapter(new ArrayList<>());
-                // update ViewModel with division selection
                 viewModel.setmuttextSelectD(textSelectD);
+                Log.d("VM_DBG","zz_0 setmuttextSelectD done value='"+viewModel.getmuttextSelectD().getValue()+"'");
                 viewModel.setmutnumSelect(calcularNumSelect());
+                Log.d("VM_DBG","zz_0 setmutnumSelect done value='"+viewModel.getmutnumSelect().getValue()+"'");
                 if (rbDiv.isChecked()) {
+                    updateSelectorVisibility(true, true, false);
                     viewModel.obtenerOpcionesAsync(16, textSelectD);
                 }
             }
@@ -164,6 +175,7 @@ public class zz_0_Inicio_clasificar extends Fragment {
         spnFam.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Log.d("VM_DBG","zz_0 spnFam onItemSelected pos="+position+" vm="+System.identityHashCode(viewModel));
                 if (position == 0) {
                     textSelectF = "";
                     setGenreAdapter(new ArrayList<>());
@@ -171,11 +183,14 @@ public class zz_0_Inicio_clasificar extends Fragment {
                 }
 
                 textSelectF = (String) spnFam.getItemAtPosition(position);
+                Log.d("VM_DBG","zz_0 spnFam selected='"+textSelectF+"'");
                 textSelectG = "";
-                // Update ViewModel with family selection and request genres
                 viewModel.setmuttextSelectF(textSelectF);
+                Log.d("VM_DBG","zz_0 setmuttextSelectF done value='"+viewModel.getmuttextSelectF().getValue()+"'");
                 viewModel.setmutnumSelect(calcularNumSelect());
+                Log.d("VM_DBG","zz_0 setmutnumSelect done value='"+viewModel.getmutnumSelect().getValue()+"'");
                 if (rbDiv.isChecked() || rbFam.isChecked()) {
+                    updateSelectorVisibility(rbDiv.isChecked(), true, true);
                     viewModel.obtenerGenerosPorFamiliaAsync(textSelectF);
                 }
                 hideKeyboard();
@@ -190,14 +205,17 @@ public class zz_0_Inicio_clasificar extends Fragment {
         spnGen.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Log.d("VM_DBG","zz_0 spnGen onItemSelected pos="+position+" vm="+System.identityHashCode(viewModel));
                 if (position == 0) {
                     textSelectG = "";
                     return;
                 }
                 textSelectG = (String) spnGen.getItemAtPosition(position);
-                // update ViewModel with genre selection
+                Log.d("VM_DBG","zz_0 spnGen selected='"+textSelectG+"'");
                 viewModel.setmuttextSelectG(textSelectG);
+                Log.d("VM_DBG","zz_0 setmuttextSelectG done value='"+viewModel.getmuttextSelectG().getValue()+"'");
                 viewModel.setmutnumSelect(calcularNumSelect());
+                Log.d("VM_DBG","zz_0 setmutnumSelect done value='"+viewModel.getmutnumSelect().getValue()+"'");
             }
 
             @Override public void onNothingSelected(AdapterView<?> parent) {
@@ -230,9 +248,16 @@ public class zz_0_Inicio_clasificar extends Fragment {
         });
 
         btn7.setOnClickListener(v -> {
+            limpiarListas();
             int nSel = calcularNumSelect();
-            String resumen = "D: " + (textSelectD.isEmpty() ? "Todas" : textSelectD) + "\nF: " + textSelectF;
-            if (!textSelectG.isEmpty()) resumen += "\nG: " + textSelectG;
+            String resumen = "zz_0 ===============================" +
+                    "\nDivisión D: " + (textSelectD.isEmpty() ? "Desde cero" : textSelectD) +
+                    "\nFamilia F: " + (textSelectF.isEmpty() ? "Sin familia seleccionada" : textSelectF) +
+                    "\nGénero G:" + (textSelectG.isEmpty() ? "Sin género seleccionado" : textSelectG) +
+                    "\nnSel :" + nSel +
+                    "\nzz_0 ===============================" ;
+            //if (!textSelectG.isEmpty()) resumen += "\nG: " + textSelectG;
+            Log.d("comprobar", "resumen=" + resumen);
 
             viewModel.setmuttextSelectD(textSelectD);
             viewModel.setmuttextSelectF(textSelectF);
@@ -273,17 +298,15 @@ public class zz_0_Inicio_clasificar extends Fragment {
         adapterFam = new ArrayAdapter<>(requireContext(), R.layout.unspinner, base);
         adapterFam.setDropDownViewResource(R.layout.unspinner4);
         spnFam.setAdapter(adapterFam);
-        android.util.Log.d("VM_DBG", "zz_0 setFamilyAdapter size=" + base.size());
-        // Auto-select first real item (index 1) to improve UX and populate ViewModel
-        if (base.size() > 1) {
-            spnFam.setSelection(1);
-            String sel = base.get(1);
-            textSelectF = sel;
-            viewModel.setmuttextSelectF(sel);
-            // update numSelect
+        if (textSelectF != null && !textSelectF.trim().isEmpty()) {
+            selectSpinnerValue(spnFam, textSelectF);
+            // Ensure ViewModel reflects the restored selection (in case onItemSelected didn't fire)
+            viewModel.setmuttextSelectF(textSelectF);
             viewModel.setmutnumSelect(calcularNumSelect());
-            android.util.Log.d("VM_DBG", "zz_0 auto-selected family=" + sel);
+        } else if (base.size() > 1) {
+            spnFam.setSelection(0, false);
         }
+        android.util.Log.d("VM_DBG", "zz_0 setFamilyAdapter size=" + base.size());
     }
 
     private void setGenreAdapter(List<String> items) {
@@ -297,15 +320,69 @@ public class zz_0_Inicio_clasificar extends Fragment {
         adapterGen = new ArrayAdapter<>(requireContext(), R.layout.unspinner, base);
         adapterGen.setDropDownViewResource(R.layout.unspinner3);
         spnGen.setAdapter(adapterGen);
-        android.util.Log.d("VM_DBG", "zz_0 setGenreAdapter size=" + base.size());
-        // Auto-select first real item (index 1)
-        if (base.size() > 1) {
-            spnGen.setSelection(1);
-            String sel = base.get(1);
-            textSelectG = sel;
-            viewModel.setmuttextSelectG(sel);
+        if (textSelectG != null && !textSelectG.trim().isEmpty()) {
+            selectSpinnerValue(spnGen, textSelectG);
+            // Ensure ViewModel reflects the restored selection (in case onItemSelected didn't fire)
+            viewModel.setmuttextSelectG(textSelectG);
             viewModel.setmutnumSelect(calcularNumSelect());
-            android.util.Log.d("VM_DBG", "zz_0 auto-selected genre=" + sel);
+        } else if (base.size() > 1) {
+            spnGen.setSelection(0, false);
+        }
+        android.util.Log.d("VM_DBG", "zz_0 setGenreAdapter size=" + base.size());
+    }
+
+    private void selectSpinnerValue(Spinner spinner, String value) {
+        if (spinner == null || value == null || value.trim().isEmpty()) return;
+        ArrayAdapter<?> adapter = (ArrayAdapter<?>) spinner.getAdapter();
+        if (adapter == null) return;
+        for (int i = 0; i < adapter.getCount(); i++) {
+            Object item = adapter.getItem(i);
+            if (item != null && item.toString().equalsIgnoreCase(value)) {
+            // When restoring a previously chosen value, trigger the selection listener so ViewModel is updated
+            spinner.setSelection(i, true);
+            return;
+            }
+        }
+    }
+
+    private void syncUiFromViewModel() {
+        String division = viewModel.getmuttextSelectD().getValue();
+        String family = viewModel.getmuttextSelectF().getValue();
+        String genre = viewModel.getmuttextSelectG().getValue();
+        if (division != null && !division.trim().isEmpty()) {
+            textSelectD = division;
+            selectSpinnerValue(spnDiv, division);
+            if (rbDiv.isChecked() || rbFam.isChecked() || rbGen.isChecked()) {
+                updateSelectorVisibility(true, true, false);
+            }
+            if (family != null && !family.trim().isEmpty()) {
+                textSelectF = family;
+                if (listFamilies.isEmpty()) {
+                    viewModel.obtenerOpcionesAsync(16, division);
+                } else {
+                    selectSpinnerValue(spnFam, family);
+                }
+            }
+        }
+        if (family != null && !family.trim().isEmpty()) {
+            textSelectF = family;
+            if (listFamilies.isEmpty()) {
+                viewModel.obtenerOpcionesAsync(16, division);
+            } else {
+                selectSpinnerValue(spnFam, family);
+            }
+            updateSelectorVisibility(division != null && !division.trim().isEmpty(), true, true);
+        }
+        if (genre != null && !genre.trim().isEmpty()) {
+            textSelectG = genre;
+            if (listGenres.isEmpty()) {
+                if (family != null && !family.trim().isEmpty()) {
+                    viewModel.obtenerGenerosPorFamiliaAsync(family);
+                }
+            } else {
+                selectSpinnerValue(spnGen, genre);
+            }
+            updateSelectorVisibility(division != null && !division.trim().isEmpty(), family != null && !family.trim().isEmpty(), true);
         }
     }
 

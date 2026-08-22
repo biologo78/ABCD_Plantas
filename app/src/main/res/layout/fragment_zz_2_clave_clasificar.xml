@@ -69,7 +69,10 @@
                         android:padding="4dp"
                         android:text="@string/criterio_1"
                         android:textColor="#FFFF8D"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground" />
 
                     <TextView
                         android:id="@+id/tV12"
@@ -80,6 +83,8 @@
                         android:gravity="center"
                         android:padding="4dp"
                         android:text="@string/destino_1"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:textColor="#FFFF8D"
                         android:textSize="14sp" />
 
@@ -105,7 +110,10 @@
                         android:padding="4dp"
                         android:text="@string/criterio_2"
                         android:textColor="#FFFF8D"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground" />
 
                     <TextView
                         android:id="@+id/tV22"
@@ -116,6 +124,8 @@
                         android:gravity="center"
                         android:padding="4dp"
                         android:text="@string/destino_2"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:textColor="#FAFAFA"
                         android:textSize="14sp" />
 

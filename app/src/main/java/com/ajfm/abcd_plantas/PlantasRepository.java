@@ -69,7 +69,10 @@ public class PlantasRepository {
                 Cursor cG = db.rawQuery("SELECT * from Generos", null);
                 if (cG.moveToFirst()) {
                     do {
-                        allGeneros.add(new genero(cG.getInt(0), cG.getInt(1), cG.getString(2), cG.getString(3), cG.getString(4), cG.getString(5), cG.getString(6), cG.getInt(7), cG.getString(8), cG.getInt(9)));
+                        allGeneros.add(new genero(cG.getInt(0), cG.getInt(1),
+                                cG.getString(2), cG.getString(3), cG.getString(4),
+                                cG.getString(5), cG.getString(6), cG.getInt(7),
+                                cG.getString(8), cG.getInt(9)));
                     } while (cG.moveToNext());
                 }
                 cG.close();
@@ -101,11 +104,42 @@ public class PlantasRepository {
         return res;
     }
 
+    private String normalizeName(String value) {
+        if (value == null) return "";
+        String s = value.trim();
+        // remove leading non-word characters and collapse spaces
+        s = s.replaceAll("^\\W+", "");
+        s = s.replaceAll("\\s+", " ");
+        // remove diacritics (accents)
+        s = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+        // keep only letters and spaces
+        s = s.replaceAll("[^\\p{L}\\s]", "");
+        s = s.toLowerCase();
+        return s;
+    }
+
+    /**
+     * Compara dos cadenas de forma robusta: normaliza (quita acentos, signos, espacios) y
+     * considera igual si una contiene a la otra o son exactamente iguales.
+     */
+    private boolean matchesNormalized(String a, String b) {
+        if (a == null || b == null) return false;
+        String na = normalizeName(a);
+        String nb = normalizeName(b);
+        if (na.isEmpty() || nb.isEmpty()) return false;
+        if (na.equals(nb)) return true;
+        if (na.contains(nb) || nb.contains(na)) return true;
+        return false;
+    }
+
     public List<String> getFamiliasPorDivision(String division) {
         List<String> res = new ArrayList<>();
         if (division == null || division.trim().isEmpty()) return res;
+        String divisionNorm = normalizeName(division);
         for (familia_unificada fu : allFamUnificadas) {
-            if (division.equalsIgnoreCase(fu.getClava_estado()) && fu.getFamili1() != null && !fu.getFamili1().trim().isEmpty()) {
+            String estado = fu.getClava_estado();
+            if (estado != null && matchesNormalized(estado, division)
+                    && fu.getFamili1() != null && !fu.getFamili1().trim().isEmpty()) {
                 res.add(fu.getFamili1());
             }
         }
@@ -125,8 +159,9 @@ public class PlantasRepository {
     public List<String> getGenerosPorFamilia(String nombreFamilia) {
         List<String> res = new ArrayList<>();
         if (nombreFamilia == null || nombreFamilia.trim().isEmpty()) return res;
+        String familiaNorm = normalizeName(nombreFamilia);
         for (IdsGenero g : allGenerosUnic) {
-            if (g.getNombreFamilia() != null && g.getNombreFamilia().equalsIgnoreCase(nombreFamilia)
+            if (g.getNombreFamilia() != null && matchesNormalized(g.getNombreFamilia(), nombreFamilia)
                     && g.getNombreGenero() != null && !g.getNombreGenero().trim().isEmpty()) {
                 res.add(g.getNombreGenero());
             }

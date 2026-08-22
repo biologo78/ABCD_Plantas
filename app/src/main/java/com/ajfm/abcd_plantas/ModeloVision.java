@@ -70,10 +70,54 @@ public class ModeloVision extends ViewModel {
     public LiveData<Integer> getResIdLam() { return resIdLam; }
 
     // Setters
-    public void setmuttextSelectD(String v) { muttextSelectD.setValue(v); }
-    public void setmuttextSelectF(String v) { muttextSelectF.setValue(v); }
-    public void setmuttextSelectG(String v) { muttextSelectG.setValue(v); }
-    public void setmutnumSelect(int v) { mutnumSelect.setValue(v); }
+    public void setmuttextSelectD(String v) {
+        if (v == null) return;
+        String t = v.trim();
+        if (t.isEmpty()) {
+            android.util.Log.d("VM_DBG","ModeloVision: ignored empty setmuttextSelectD");
+            return;
+        }
+        android.util.Log.d("VM_DBG","ModeloVision: setmuttextSelectD='"+t+"'");
+        muttextSelectD.setValue(t);
+    }
+
+    public void setmuttextSelectF(String v) {
+        if (v == null) return;
+        String t = v.trim();
+        if (t.isEmpty()) {
+            android.util.Log.d("VM_DBG","ModeloVision: ignored empty setmuttextSelectF");
+            return;
+        }
+        android.util.Log.d("VM_DBG","ModeloVision: setmuttextSelectF='"+t+"'");
+        muttextSelectF.setValue(t);
+    }
+
+    public void setmuttextSelectG(String v) {
+        if (v == null) return;
+        String t = v.trim();
+        if (t.isEmpty()) {
+            android.util.Log.d("VM_DBG","ModeloVision: ignored empty setmuttextSelectG");
+            return;
+        }
+        android.util.Log.d("VM_DBG","ModeloVision: setmuttextSelectG='"+t+"'");
+        muttextSelectG.setValue(t);
+    }
+
+    public void setmutnumSelect(int v) {
+        Integer cur = mutnumSelect.getValue();
+        if (v <= 0) {
+            android.util.Log.d("VM_DBG","ModeloVision: ignored non-positive setmutnumSelect="+v);
+            return;
+        }
+        // Ignore regressions to a smaller positive value unless current is null or zero
+        if (cur != null && cur > 0 && v < cur) {
+            android.util.Log.d("VM_DBG","ModeloVision: ignored smaller setmutnumSelect="+v+" current="+cur);
+            return;
+        }
+        if (cur != null && cur == v) return;
+        android.util.Log.d("VM_DBG","ModeloVision: setmutnumSelect="+v);
+        mutnumSelect.setValue(v);
+    }
     public void setOrigen(int v) { origen.setValue(v); }
     public void setConsuIni(String v) { consuIni.setValue(v); }
     public void setTcritSelect2(List<criterioGeneral> v) { tcritSelect2.setValue(v); }
@@ -141,9 +185,20 @@ public class ModeloVision extends ViewModel {
             List<criterioGeneral> list = new ArrayList<>();
             try {
                 android.database.Cursor c = db.rawQuery(q, null);
-                if (c.moveToFirst()) { do { list.add(new criterioGeneral(c.getInt(0), c.getInt(1), c.getInt(2), c.getInt(3), c.getString(4), c.getString(5), c.getString(6), c.getString(7), c.getString(8), c.getInt(9), c.getString(10), c.getInt(11), c.getString(12), c.getString(13), c.getString(14), c.getString(15), c.getInt(16), c.getInt(17))); } while (c.moveToNext()); }
+                if (c.moveToFirst()) {
+                    do {
+                        list.add(new criterioGeneral(c.getInt(0),
+                        c.getInt(1), c.getInt(2), c.getInt(3),
+                        c.getString(4), c.getString(5), c.getString(6),
+                        c.getString(7), c.getString(8), c.getInt(9),
+                        c.getString(10), c.getInt(11), c.getString(12),
+                        c.getString(13), c.getString(14), c.getString(15),
+                        c.getInt(16), c.getInt(17))); }
+                    while (c.moveToNext()); }
                 c.close();
-            } catch(Exception e) {}
+            } catch(Exception e) {
+                Log.d("vm", "Error cargando criterios: " + e.getMessage());
+            }
             criteriosCargados.postValue(list);
         }).start();
     }
