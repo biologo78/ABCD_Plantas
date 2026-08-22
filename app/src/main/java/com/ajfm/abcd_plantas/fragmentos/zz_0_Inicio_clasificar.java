@@ -139,11 +139,10 @@ public class zz_0_Inicio_clasificar extends Fragment {
             }
         });
 
-        spnDiv.setOnTouchListener((v, event) -> { android.util.Log.d("VM_DBG", "spnDiv touched adapterCount=" + (spnDiv.getAdapter() != null ? spnDiv.getAdapter().getCount() : -1)); return false; });
+        spnDiv.setOnTouchListener((v, event) -> { return false; });
         spnDiv.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                Log.d("VM_DBG","zz_0 spnDiv onItemSelected pos="+position+" vm="+System.identityHashCode(viewModel));
                 if (position == 0) {
                     textSelectD = "";
                     setFamilyAdapter(new ArrayList<>());
@@ -152,14 +151,11 @@ public class zz_0_Inicio_clasificar extends Fragment {
                 }
 
                 textSelectD = (String) spnDiv.getItemAtPosition(position);
-                Log.d("VM_DBG","zz_0 spnDiv selected='"+textSelectD+"'");
                 textSelectF = "";
                 textSelectG = "";
                 setGenreAdapter(new ArrayList<>());
                 viewModel.setmuttextSelectD(textSelectD);
-                Log.d("VM_DBG","zz_0 setmuttextSelectD done value='"+viewModel.getmuttextSelectD().getValue()+"'");
                 viewModel.setmutnumSelect(calcularNumSelect());
-                Log.d("VM_DBG","zz_0 setmutnumSelect done value='"+viewModel.getmutnumSelect().getValue()+"'");
                 if (rbDiv.isChecked()) {
                     updateSelectorVisibility(true, true, false);
                     viewModel.obtenerOpcionesAsync(16, textSelectD);
@@ -171,11 +167,10 @@ public class zz_0_Inicio_clasificar extends Fragment {
             }
         });
 
-        spnFam.setOnTouchListener((v, event) -> { android.util.Log.d("VM_DBG", "spnFam touched adapterCount=" + (spnFam.getAdapter() != null ? spnFam.getAdapter().getCount() : -1)); return false; });
+        spnFam.setOnTouchListener((v, event) -> { return false; });
         spnFam.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                Log.d("VM_DBG","zz_0 spnFam onItemSelected pos="+position+" vm="+System.identityHashCode(viewModel));
                 if (position == 0) {
                     textSelectF = "";
                     setGenreAdapter(new ArrayList<>());
@@ -183,12 +178,9 @@ public class zz_0_Inicio_clasificar extends Fragment {
                 }
 
                 textSelectF = (String) spnFam.getItemAtPosition(position);
-                Log.d("VM_DBG","zz_0 spnFam selected='"+textSelectF+"'");
                 textSelectG = "";
                 viewModel.setmuttextSelectF(textSelectF);
-                Log.d("VM_DBG","zz_0 setmuttextSelectF done value='"+viewModel.getmuttextSelectF().getValue()+"'");
                 viewModel.setmutnumSelect(calcularNumSelect());
-                Log.d("VM_DBG","zz_0 setmutnumSelect done value='"+viewModel.getmutnumSelect().getValue()+"'");
                 if (rbDiv.isChecked() || rbFam.isChecked()) {
                     updateSelectorVisibility(rbDiv.isChecked(), true, true);
                     viewModel.obtenerGenerosPorFamiliaAsync(textSelectF);
@@ -201,21 +193,17 @@ public class zz_0_Inicio_clasificar extends Fragment {
             }
         });
 
-        spnGen.setOnTouchListener((v, event) -> { android.util.Log.d("VM_DBG", "spnGen touched adapterCount=" + (spnGen.getAdapter() != null ? spnGen.getAdapter().getCount() : -1)); return false; });
+        spnGen.setOnTouchListener((v, event) -> { return false; });
         spnGen.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                Log.d("VM_DBG","zz_0 spnGen onItemSelected pos="+position+" vm="+System.identityHashCode(viewModel));
                 if (position == 0) {
                     textSelectG = "";
                     return;
                 }
                 textSelectG = (String) spnGen.getItemAtPosition(position);
-                Log.d("VM_DBG","zz_0 spnGen selected='"+textSelectG+"'");
                 viewModel.setmuttextSelectG(textSelectG);
-                Log.d("VM_DBG","zz_0 setmuttextSelectG done value='"+viewModel.getmuttextSelectG().getValue()+"'");
                 viewModel.setmutnumSelect(calcularNumSelect());
-                Log.d("VM_DBG","zz_0 setmutnumSelect done value='"+viewModel.getmutnumSelect().getValue()+"'");
             }
 
             @Override public void onNothingSelected(AdapterView<?> parent) {
@@ -306,7 +294,6 @@ public class zz_0_Inicio_clasificar extends Fragment {
         } else if (base.size() > 1) {
             spnFam.setSelection(0, false);
         }
-        android.util.Log.d("VM_DBG", "zz_0 setFamilyAdapter size=" + base.size());
     }
 
     private void setGenreAdapter(List<String> items) {
@@ -328,7 +315,6 @@ public class zz_0_Inicio_clasificar extends Fragment {
         } else if (base.size() > 1) {
             spnGen.setSelection(0, false);
         }
-        android.util.Log.d("VM_DBG", "zz_0 setGenreAdapter size=" + base.size());
     }
 
     private void selectSpinnerValue(Spinner spinner, String value) {

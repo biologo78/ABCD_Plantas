@@ -21,10 +21,7 @@ import static com.ajfm.abcd_plantas.SplashActivity.divisiones;
 import kotlin.collections.ArrayDeque;
 
 public class ModeloVision extends ViewModel {
-    public ModeloVision() {
-        // Este log imprimirá la dirección de memoria exacta del ViewModel
-        android.util.Log.d("TEST_VM", "Instancia ViewModel creada: " + System.identityHashCode(this));
-    }
+    public ModeloVision() { }
     private final MutableLiveData<List<String>> opcionesFiltradas = new MutableLiveData<>();
     public LiveData<List<String>> getOpcionesFiltradas() { return opcionesFiltradas; }
 
@@ -70,54 +67,10 @@ public class ModeloVision extends ViewModel {
     public LiveData<Integer> getResIdLam() { return resIdLam; }
 
     // Setters
-    public void setmuttextSelectD(String v) {
-        if (v == null) return;
-        String t = v.trim();
-        if (t.isEmpty()) {
-            android.util.Log.d("VM_DBG","ModeloVision: ignored empty setmuttextSelectD");
-            return;
-        }
-        android.util.Log.d("VM_DBG","ModeloVision: setmuttextSelectD='"+t+"'");
-        muttextSelectD.setValue(t);
-    }
-
-    public void setmuttextSelectF(String v) {
-        if (v == null) return;
-        String t = v.trim();
-        if (t.isEmpty()) {
-            android.util.Log.d("VM_DBG","ModeloVision: ignored empty setmuttextSelectF");
-            return;
-        }
-        android.util.Log.d("VM_DBG","ModeloVision: setmuttextSelectF='"+t+"'");
-        muttextSelectF.setValue(t);
-    }
-
-    public void setmuttextSelectG(String v) {
-        if (v == null) return;
-        String t = v.trim();
-        if (t.isEmpty()) {
-            android.util.Log.d("VM_DBG","ModeloVision: ignored empty setmuttextSelectG");
-            return;
-        }
-        android.util.Log.d("VM_DBG","ModeloVision: setmuttextSelectG='"+t+"'");
-        muttextSelectG.setValue(t);
-    }
-
-    public void setmutnumSelect(int v) {
-        Integer cur = mutnumSelect.getValue();
-        if (v <= 0) {
-            android.util.Log.d("VM_DBG","ModeloVision: ignored non-positive setmutnumSelect="+v);
-            return;
-        }
-        // Ignore regressions to a smaller positive value unless current is null or zero
-        if (cur != null && cur > 0 && v < cur) {
-            android.util.Log.d("VM_DBG","ModeloVision: ignored smaller setmutnumSelect="+v+" current="+cur);
-            return;
-        }
-        if (cur != null && cur == v) return;
-        android.util.Log.d("VM_DBG","ModeloVision: setmutnumSelect="+v);
-        mutnumSelect.setValue(v);
-    }
+    public void setmuttextSelectD(String v) { muttextSelectD.setValue(v); }
+    public void setmuttextSelectF(String v) { muttextSelectF.setValue(v); }
+    public void setmuttextSelectG(String v) { muttextSelectG.setValue(v); }
+    public void setmutnumSelect(int v) { mutnumSelect.setValue(v); }
     public void setOrigen(int v) { origen.setValue(v); }
     public void setConsuIni(String v) { consuIni.setValue(v); }
     public void setTcritSelect2(List<criterioGeneral> v) { tcritSelect2.setValue(v); }

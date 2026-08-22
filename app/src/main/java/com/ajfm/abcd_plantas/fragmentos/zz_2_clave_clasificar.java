@@ -103,12 +103,11 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
         btnStart.setOnClickListener(v -> reinicioAtras());
         btnBack.setOnClickListener(v -> retroceso4());
 
-        Log.d("VM_DBG", "zz_2 onViewCreated vm=" + System.identityHashCode(viewModel) + " currentValue=" + safeText(viewModel.getmuttextSelectD().getValue(), ""));
-        viewModel.getmuttextSelectD().observe(getViewLifecycleOwner(), val -> { tD = safeText(val, ""); Log.d("VM_DBG","zz_2 observer D="+tD); });
-        viewModel.getmuttextSelectF().observe(getViewLifecycleOwner(), val -> { tF = safeText(val, ""); Log.d("VM_DBG","zz_2 observer F="+tF); });
-        viewModel.getmuttextSelectG().observe(getViewLifecycleOwner(), val -> { tG = safeText(val, ""); Log.d("VM_DBG","zz_2 observer G="+tG); });
-        viewModel.getmutnumSelect().observe(getViewLifecycleOwner(), val -> { nS = val; Log.d("VM_DBG","zz_2 observer nS="+val); });
-        viewModel.getOrigen().observe(getViewLifecycleOwner(), val -> { origen = val != null ? val : 2; Log.d("VM_DBG","zz_2 observer origen="+origen); });
+        viewModel.getmuttextSelectD().observe(getViewLifecycleOwner(), val -> { tD = safeText(val, ""); });
+        viewModel.getmuttextSelectF().observe(getViewLifecycleOwner(), val -> { tF = safeText(val, ""); });
+        viewModel.getmuttextSelectG().observe(getViewLifecycleOwner(), val -> { tG = safeText(val, ""); });
+        viewModel.getmutnumSelect().observe(getViewLifecycleOwner(), val -> { nS = val; });
+        viewModel.getOrigen().observe(getViewLifecycleOwner(), val -> { origen = val != null ? val : 2; });
 
         viewModel.getTcritSelect2().observe(getViewLifecycleOwner(), val -> { if (val != null) critSelectos2 = new ArrayList<>(val); });
         viewModel.gettfines().observe(getViewLifecycleOwner(), val -> { if (val != null) fines = new ArrayList<>(val); });
