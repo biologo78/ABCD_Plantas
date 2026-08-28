@@ -118,6 +118,37 @@ public class PlantasRepository {
         return s;
     }
 
+    public int idFUnificadas (String nombreFamilia){
+        if (nombreFamilia == null || nombreFamilia.trim().isEmpty()) return -1;
+        for (familia_unificada fu : allFamUnificadas) {
+            if (matchesNormalized(fu.getFamili1(), nombreFamilia) || 
+                matchesNormalized(fu.getFamili2(), nombreFamilia)) {
+                return fu.getId_FUClav();
+            }
+        }
+        return -1;
+    }
+
+    public String getDivisionDeFamilia(String nombreFamilia) {
+        if (nombreFamilia == null || nombreFamilia.trim().isEmpty()) return "";
+        for (familia_unificada fu : allFamUnificadas) {
+            if (matchesNormalized(fu.getFamili1(), nombreFamilia) ||
+                    matchesNormalized(fu.getFamili2(), nombreFamilia)) {
+                return fu.getClava_estado();
+            }
+        }
+        return "";
+    }
+
+    public IdsGenero getTaxonomiaDeGenero(String nombreGenero) {
+        if (nombreGenero == null || nombreGenero.trim().isEmpty()) return null;
+        for (IdsGenero g : allGenerosUnic) {
+            if (matchesNormalized(g.getNombreGenero(), nombreGenero)) {
+                return g;
+            }
+        }
+        return null;
+    }
     /**
      * Compara dos cadenas de forma robusta: normaliza (quita acentos, signos, espacios) y
      * considera igual si una contiene a la otra o son exactamente iguales.

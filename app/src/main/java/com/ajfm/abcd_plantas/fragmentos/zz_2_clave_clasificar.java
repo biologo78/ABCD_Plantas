@@ -13,6 +13,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -45,11 +46,12 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
     private Button btnStart, btnBack;
 
     private int nS = 0;
-    private String tD = "", tF = "", tG = "";
+    private String tD = "", tF = "", tG = "", tE = "", tS = "";
     private ScrollView scr2, scr1;
     private ModeloVision viewModel;
     private int origen;
     private String consuStringIni = "";
+
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -98,7 +100,7 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
         tV21.setOnClickListener(v -> {clickado3();});
         tV22.setOnClickListener(v -> {clickado3();});
         tV31.setOnClickListener(v -> { myViewPager2.setCurrentItem(2); });
-        tV32.setOnClickListener(v -> { myViewPager2.setCurrentItem(3); });
+        tV32.setOnClickListener(v -> { myViewPager2.setCurrentItem(2); });
 
         btnStart.setOnClickListener(v -> reinicioAtras());
         btnBack.setOnClickListener(v -> retroceso4());
@@ -106,6 +108,9 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
         viewModel.getmuttextSelectD().observe(getViewLifecycleOwner(), val -> { tD = safeText(val, ""); });
         viewModel.getmuttextSelectF().observe(getViewLifecycleOwner(), val -> { tF = safeText(val, ""); });
         viewModel.getmuttextSelectG().observe(getViewLifecycleOwner(), val -> { tG = safeText(val, ""); });
+        viewModel.getmuttextSelectE().observe(getViewLifecycleOwner(), val -> { tE = safeText(val, ""); });
+        viewModel.getmuttextSelectS().observe(getViewLifecycleOwner(), val -> { tS = safeText(val, ""); });
+
         viewModel.getmutnumSelect().observe(getViewLifecycleOwner(), val -> { nS = val; });
         viewModel.getOrigen().observe(getViewLifecycleOwner(), val -> { origen = val != null ? val : 2; });
 
@@ -116,6 +121,30 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
             if (criterios != null && !criterios.isEmpty()) {
                 allCriterios = criterios;
                 actualizarInterfazCriterios();
+            } else if (criterios != null) {
+                // CLASIFICACIÓN FINALIZADA
+                StringBuilder sb = getStringBuilder();
+
+                new AlertDialog.Builder(requireContext())
+                        .setTitle("Resultado de la Clasificación")
+                        .setMessage(sb.toString())
+                        .setCancelable(false) // Obligamos a elegir una opción
+                        .setPositiveButton("Nueva Clasificación", (dialog, which) -> {
+                            reinicioAtras();
+                        Log.d("fin","zz_2\nOnViewCreated\n" + sb.toString());
+                        })
+                        .setNegativeButton("Continuar (fichas, web, etc.)", (dialog, which) -> {
+                            // Si quiere corregir, quitamos el último paso que no llevó a nada
+                            if (!critSelectos2.isEmpty()) {
+                                critSelectos2.remove(0);
+                               // if (mAdapterC != null) mAdapterC.notifyItemRemoved(0);
+                            }
+                            if (!fines.isEmpty()) fines.remove(0);
+                        })
+                        .show();
+
+                // El resultado final ya se guardó en el ViewModel dentro de seguirPoniendo5
+                Log.d("fin", "zz_2: Diálogo de fin mostrado.");
             }
         });
 
@@ -123,6 +152,8 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
                 "\nDivisión D: " + safeText(tD, "Desde cero") +
                 "\nFamilia F: " + safeText(tF, "Sin familia seleccionada") +
                 "\nGénero G: " + safeText(tG, "Sin género seleccionado") +
+                "\nEspecie E: " + safeText(tE, "Sin especie seleccionada") +
+                "\nSubespecie S: " + safeText(tS, "Sin subespecie seleccionada") +
                 "\nnSel: " + nS +
                 "\norigen: " + origen +
                 "\nfines: " + fines.size() +
@@ -130,9 +161,26 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
                 "\ncritSelectos2: " + critSelectos2.size() +
                 "\nzz_2=================================";
 
-        Log.d("comprobar", "resumen=" + resumen);
-        Log.d("seguir", "tD:" + tD + " tF:" + tF + " tG:" + tG + " nS:" + nS + " origen:" + origen +
+        Log.d("fin", "zz_2\nOnViewCreated\nresumen=" + resumen);
+        Log.d("fin", "zz_2\nOnViewCreated\ntD:" + tD + " tF:" + tF + " tG:" + tG + " tE:" + tE + " tS:" + tS +
+                " nS:" + nS + " origen:" + origen +
                 " fines:" + fines + " all Criterios." + allCriterios.size());
+    }
+
+    @NonNull
+    private StringBuilder getStringBuilder() {
+        StringBuilder cr = new StringBuilder();
+        for (criterioGeneral crit : critSelectos2) {
+            cr.append(crit.getCriterio()).append("\n");
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("Resultado final\n").append("División: ").append(tD).append("\n").
+                append("Familia: ").append(tF).append("\n").append("Género: ").append(tG).append("\n").
+                append("Especie: ").append(tE).append("\n").append("Subespecie: ").append(tS).append("\n").
+                append("Criterios seguidos:").append("\n").append(cr).append("\n").
+                append("Nueva clasificación: Sí").append("\n").append("Volver atrás: Atrás");
+        return sb;
     }
 
     private String safeText(String value, String fallback) {
@@ -151,6 +199,8 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
                 "\nDivisión D: " + safeText(tD, "Desde cero") +
                 "\nFamilia F: " + safeText(tF, "Sin familia seleccionada") +
                 "\nGénero G: " + safeText(tG, "Sin género seleccionado") +
+                "\nEspecie E: " + safeText(tE, "Sin especie seleccionada") +
+                "\nSubespecie S: " + safeText(tS, "Sin subespecie seleccionada") +
                 "\nnSel: " + nS +
                 "\norigen: " + origen +
                 "\nfines: " + fines.size() +
@@ -159,8 +209,7 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
                 "\ngetmuttextSelectD: " + tpollas +
                 "\nzz_2=================================";
 
-        Log.d("comprobar", "resumen=" + resumen);
-
+        Log.d("fin", "zz_2\nOnResume\nresumen=" + resumen);
 
         if (origen == 0 || critSelectos2.isEmpty()) {
             consuStringIni = recuperarCadenaAjustada(nS, tD, tF, tG);
@@ -218,10 +267,13 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
         comprobarFigLam(critActual.getFigura(), critActual.getLamina());
         
         String dest = critActual.getDestino();
+        int nivelJerarquico = critActual.getId_Auto();
         try {
             int paso0 = Integer.parseInt(dest);
             consuStringIni = "Select * from AAAA_Clave_general_4 where Nivel=" + critActual.getNivel() + " AND Jerarquia=" + critActual.getJerarquia() + " AND Paso=" + paso0;
         } catch (NumberFormatException e) {
+            // Es un nombre de planta/familia. Actualizamos ViewModel.
+            actualizarViewModelSegunDestino(nivelJerarquico, dest);
             consuStringIni = "Select * from AAAA_Clave_general_4 where Observaciones like '%" + dest + "%' order by Id";
         }
         viewModel.cargarCriteriosAsync(todasPlantas, consuStringIni, getContext());
@@ -229,24 +281,60 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
         fines.add(0, finis);
     }
 
+    private void actualizarViewModelSegunDestino(int nivelJerarquico, String dest) {
+        if (nivelJerarquico <= 0) return;
+
+        switch (nivelJerarquico) {
+            case 1: // División
+                viewModel.setmuttextSelectD(dest);
+                // Limpiamos todo lo inferior
+                viewModel.setmuttextSelectF("");
+                viewModel.setmuttextSelectG("");
+                viewModel.setmuttextSelectE("");
+                viewModel.setmuttextSelectS("");
+                break;
+            case 2: // Familia
+                viewModel.setmuttextSelectF(dest);
+                viewModel.setmuttextSelectG("");
+                viewModel.setmuttextSelectE("");
+                viewModel.setmuttextSelectS("");
+                break;
+            case 3: // Género
+                viewModel.setmuttextSelectG(dest);
+                viewModel.setmuttextSelectE("");
+                viewModel.setmuttextSelectS("");
+                break;
+            case 4: // Especie
+                viewModel.setmuttextSelectE(dest);
+                viewModel.setmuttextSelectS("");
+                break;
+            case 5: // Subespecie
+            case 6: // Variedad
+                viewModel.setmuttextSelectS(dest);
+                break;
+            default: break;
+        }
+    }
+
     private void comprobarFigLam(String fig, String lam) {
         tV31.setVisibility(View.GONE);
         tV32.setVisibility(View.GONE);
-        if (fig != null && fig.contains("(")) {
+        if (fig != null && fig.contains("fig")) {
             tV31.setVisibility(View.VISIBLE);
-            tV31.setText("Ver Figura");
+            tV31.setText(requireContext().getString(R.string.verfig));
             ripFigAsync(fig);
         }
-        if (lam != null && lam.contains("[")) {
+        if (lam != null && lam.contains("lám")) {
             tV32.setVisibility(View.VISIBLE);
-            tV32.setText("Ver Lámina");
+            tV32.setText(requireContext().getString(R.string.verlam));
             ripLamAsync(lam);
         }
     }
 
     private void ripFigAsync(String text) {
-        String num = obtenerPrimerNumero(text);
-        if (num == null) return;
+        String nu = obtenerPrimerNumero(text);
+        if (nu == null) return;
+        int num = Integer.parseInt(nu);
         viewModel.getFigurasAsync(todasPlantas, "select * from Figuras where NumFig = " + num, list -> {
             if (!list.isEmpty()) {
                 viewModel.setPieFig(list.get(0).getTitulo());
@@ -256,12 +344,13 @@ public class zz_2_clave_clasificar extends Fragment implements MiCritGeneral.OnI
     }
 
     private void ripLamAsync(String text) {
-        String num = obtenerPrimerNumero(text);
-        if (num == null) return;
+        String nu = obtenerPrimerNumero(text);
+        if (nu == null) return;
+        int num = Integer.parseInt(nu);
         viewModel.getLaminasAsync(todasPlantas, "select * from Laminas2 where NumLam = " + num, list -> {
             if (!list.isEmpty()) {
-                viewModel.setPieLam(list.get(0).getTitulo());
-                viewModel.setresIdLam(getResources().getIdentifier("lam_" + list.get(0).getNumFichero(), "drawable", getActivity().getPackageName()));
+                viewModel.setPieFig(list.get(0).getTitulo());
+                viewModel.setresIdFig(getResources().getIdentifier("lam_" + list.get(0).getNumFichero(), "drawable", getActivity().getPackageName()));
             }
         });
     }

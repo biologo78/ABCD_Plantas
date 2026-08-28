@@ -2,9 +2,7 @@ package com.ajfm.abcd_plantas.fragmentos;
 
 import static com.ajfm.abcd_plantas.SplashActivity.nombGeneroGlobal;
 
-import android.content.Intent;
 import android.graphics.Color;
-import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -18,160 +16,172 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.ajfm.abcd_plantas.ModeloVision;
 import com.ajfm.abcd_plantas.R;
+import com.ajfm.abcd_plantas.modelos.planta;
+
+import java.net.URLEncoder;
 
 public class zz_4_webFrag extends Fragment {
 
-    //private IRemitente emisor4;
-    //private IReceptor receptor4;
     private TextView tV4, tWeb;
     private LinearLayoutCompat ll04;
-
     private WebView webView;
-    private String generoRecibido;
+    private ModeloVision viewModel;
 
     public zz_4_webFrag() {
-        // Required empty public constructor
     }
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
+        viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        Log.d("camino", "Entro y salgo onCreateView");
-        // Inflate the layout for this fragment
-        Log.d("life","Entrando en zz_4... onCreateView");
-        Log.d("life","Saliendo de zz_4... onCreateView");
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_zz_4_web, container, false);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        Log.d("camino", "Entro onViewCreated");
-
         ll04 = view.findViewById(R.id.ll04);
         ll04.setVisibility(View.VISIBLE);
+        tV4 = view.findViewById(R.id.tV4);
+        tWeb = view.findViewById(R.id.tWeb);
+        webView = view.findViewById(R.id.web);
 
-        //Este LinearLayoutCompat no es visible porque lo usé para las pruebas de las interfaces, contiene un textview y un boton
-        //para enviar a la interface el dato que se elija, como en realidad no ha hecho falta porque el envío lo he incluido
-        //en el AdaptadorGenero no quiero eliminarlo por si vuelve a fallar, para volverlo a mostrar hay que hacerlo visible y
-        //modificar los Constraint en el XML , lo que hay debajo 'tapa' el LLC y hay que cambiar su Top_ofTopof ="parent"
-        //por Top_ofBottomof = "@id/linearLayoutCompat
-
-        tV4 = (TextView) view.findViewById(R.id.tV4);
-       /* Button btnSender2 = view.findViewById(R.id.button4);
-        btnSender2.setOnClickListener(new View.OnClickListener() {
+        webView.setBackgroundColor(Color.WHITE);
+        webView.getSettings().setJavaScriptEnabled(true);
+        webView.setWebViewClient(new WebViewClient() {
             @Override
-            public void onClick(View v) {
-
-                emisor4.dataSended("Envío desde Frag4 webFrag");
-            }
-        });*/
-
-        tWeb = (TextView) view.findViewById(R.id.tWeb);
-        webView = (WebView) view.findViewById(R.id.web);
-        Log.d("camino", "Salgo onViewCreated");
-
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-       /* requireActivity().getSupportFragmentManager().setFragmentResultListener("key4", this, new FragmentResultListener() {
-            @Override
-            public void onFragmentResult(@NonNull String requestKey, @NonNull Bundle result) {
-                String genYesp = result.getString("genero");
-                abrirWeb(genYesp);
-            }
-        });*/
-        abrirWeb(nombGeneroGlobal);
-    }
-
-    private void abrirWeb(String genero) {
-        Log.d("camino", "Entro abrirWeb " + genero);
-        try {
-            Log.d("culo", genero);
-            String direccion1 = "https://es.wikipedia.org/wiki/" + genero;
-            openWebPage(direccion1);
-            webView.setBackgroundColor(Color.CYAN);
-            webView.getSettings().setJavaScriptEnabled(true);
-            webView.loadUrl(direccion1);
-            webView.setWebViewClient(new WebViewClient() {
-                @Override
-                public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                    view.loadUrl(url);
-                    return false;
-                }
-            });
-        } catch (Exception e) {
-            Log.d("culo", e.toString());
-        }
-        tWeb.setText(genero);
-        Log.d("camino", "Salgo abrirWeb " + genero);
-
-    }
-
-    private void openWebPage(String url) {
-        Log.d("camino", "Entro openWebPage " + url);
-
-        Uri webPage = Uri.parse(url);
-        Intent intent = new Intent(Intent.ACTION_VIEW, webPage);
-        if (intent.resolveActivity(getActivity().getPackageManager()) != null) {
-            startActivity(intent);
-        }
-        Log.d("camino", "Salgo openWebPage " + url);
-
-    }
-
-    /*@Override
-    public void onResume() {
-        super.onResume();
-        String recibido="";//= gener;
-        Log.d("camino", "Entro onResume " + recibido);
-        if ((receptor4.getData() != null) && !(receptor4.getData().equals(""))) {
-            try {
-                recibido = receptor4.getData();
-                int rec = Integer.parseInt(recibido);
-            } catch (Exception e) {
-                Log.d("error", "He recibido " + recibido + "(numero) en lugar del nombre de un genero, ¿Vengo a zz_3_ con el id de familiahallada? ");
-                recibido = "no encontrado";
-            }
-        } else {
-            recibido = "no encontrado";
-        }
-        abrirWeb(recibido);
-        tV4.setText(recibido);
-        Log.d("camino", "Salgo onResume " + recibido);
-
-        getParentFragmentManager().setFragmentResultListener("key4", this, new FragmentResultListener() {
-            @Override
-            public void onFragmentResult(@NonNull String requestKey, @NonNull Bundle result) {
-                String generoObtenido = result.getString("posicion");
-                if ((generoObtenido != null) && !(generoObtenido.equals(""))) {
-                    abrirWeb(generoObtenido);
-                } else {
-                    abrirWeb("HTTP_404");
-                }
-                tV4.setText(generoObtenido);
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                view.loadUrl(url);
+                return false;
             }
         });
 
+        // OBSERVADORES: Se activan en cuanto el dato cambia en el ViewModel
+        
+        // 1. Si cambia la planta objeto (desde Fichas)
+        viewModel.getPlantaSeleccionada().observe(getViewLifecycleOwner(), p -> {
+            if (p != null) {
+                Log.d("fin", "zz_4: Observer Planta -> " + p.getmNombreCientifico());
+                abrirWeb(p.getmNombreCientifico());
+            }
+        });
+
+        // 2. Si cambia el Género o Especie (desde Clasificación o Inicio)
+        viewModel.getmuttextSelectG().observe(getViewLifecycleOwner(), s -> dispararCargaDesdeVM());
+        viewModel.getmuttextSelectE().observe(getViewLifecycleOwner(), s -> dispararCargaDesdeVM());
+    }
+
+    private void dispararCargaDesdeVM() {
+        // Solo disparamos si no hay una planta objeto seleccionada (que tiene prioridad)
+        if (viewModel.getPlantaSeleccionada().getValue() == null) {
+            String nombre = construirNombreDesdeVM();
+            if (!nombre.isEmpty() && !nombre.contains("vacio") && !nombre.equals("<->")) {
+                Log.d("fin", "zz_4: Observer Texto -> " + nombre);
+                abrirWeb(nombre);
+            }
+        }
     }
 
     @Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-        Log.d("camino", "Entro onAttach");
-        emisor4 = (IRemitente) context;
-        receptor4 = (IReceptor) context;
-        Log.d("camino", "Salgo onAttach");
+    public void onResume() {
+        super.onResume();
+        Log.d("fin", "zz_4: onResume disparado");
+        
+        // Carga inicial al entrar si no hay nada cargado
+        String nombreActual = (viewModel.getPlantaSeleccionada().getValue() != null) 
+                ? viewModel.getPlantaSeleccionada().getValue().getmNombreCientifico() 
+                : construirNombreDesdeVM();
 
-    }*/
+        if (!nombreActual.isEmpty() && !nombreActual.contains("vacio")) {
+            abrirWeb(nombreActual);
+        }
+    }
+
+    private String construirNombreDesdeVM() {
+        String gRaw = viewModel.getmuttextSelectG().getValue();
+        String eRaw = viewModel.getmuttextSelectE().getValue();
+        String sRaw = viewModel.getmuttextSelectS().getValue();
+
+        String genero = "";
+        if (gRaw != null && gRaw.contains(".")) {
+            String trasPunto = gRaw.substring(gRaw.indexOf(".") + 1).trim();
+            String[] partes = trasPunto.split("\\s+");
+            if (partes.length > 0) genero = partes[0];
+        }
+
+        String especie = "";
+        if (eRaw != null && eRaw.contains(".")) {
+            String trasPunto = eRaw.substring(eRaw.indexOf(".") + 1).trim();
+            String[] partes = trasPunto.split("\\s+");
+            if (partes.length >= 2 && partes[0].endsWith(".")) especie = partes[1];
+            else if (partes.length > 0) especie = partes[0];
+        }
+
+       /* String sub = "";
+        if (sRaw != null && sRaw.contains(".")) {
+            String trasPunto = sRaw.substring(sRaw.indexOf(".") + 1).trim();
+            String[] partes = trasPunto.split("\\s+");
+            if (partes.length > 0) sub = partes[partes.length - 1];
+        }*/
+
+        StringBuilder sb = new StringBuilder();
+        if (!genero.isEmpty()) sb.append(genero);
+        if (!especie.isEmpty()) sb.append(" ").append(especie);
+        //if (!sub.isEmpty()) sb.append(" ").append(sub);
+
+        return sb.toString().trim();
+    }
+
+    private void abrirWeb(String nombre) {
+        Log.d("fin", "zz_4: abrirWeb() entrando para: " + nombre);
+        if (getActivity() == null) return;
+        
+        getActivity().runOnUiThread(() -> tWeb.setText(nombre));
+
+        new Thread(() -> {
+            Log.d("fin", "zz_4: Hilo de red INICIADO para " + nombre);
+            try {
+                String nombreEncoded = URLEncoder.encode(nombre.trim(), "UTF-8");
+                String urlAPI = "https://api.gbif.org/v1/species/match?name=" + nombreEncoded;
+                
+                java.net.URL url = new java.net.URL(urlAPI);
+                java.util.Scanner sc = new java.util.Scanner(url.openStream());
+                StringBuilder sb = new StringBuilder();
+                while(sc.hasNext()) sb.append(sc.next());
+                String response = sb.toString();
+
+                java.util.regex.Pattern pAcc = java.util.regex.Pattern.compile("\"acceptedUsageKey\":(\\d+)");
+                java.util.regex.Matcher mAcc = pAcc.matcher(response);
+                
+                String id = null;
+                if (mAcc.find()) id = mAcc.group(1);
+                else {
+                    java.util.regex.Pattern pUsg = java.util.regex.Pattern.compile("\"usageKey\":(\\d+)");
+                    java.util.regex.Matcher mUsg = pUsg.matcher(response);
+                    if (mUsg.find()) id = mUsg.group(1);
+                }
+
+                final String finalUrl = (id != null) ? "https://www.gbif.org/species/" + id : "https://es.wikipedia.org/wiki/" + nombre.trim().replace(" ", "_");
+                
+                if (isAdded() && getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        Log.d("fin", "zz_4: Cargando URL final: " + finalUrl);
+                        webView.loadUrl(finalUrl);
+                    });
+                }
+            } catch (Exception e) {
+                Log.e("fin", "zz_4: Error en hilo: " + e.getMessage());
+                String wiki = "https://es.wikipedia.org/wiki/" + nombre.trim().replace(" ", "_");
+                if (isAdded() && getActivity() != null) getActivity().runOnUiThread(() -> webView.loadUrl(wiki));
+            }
+        }).start();
+    }
 }

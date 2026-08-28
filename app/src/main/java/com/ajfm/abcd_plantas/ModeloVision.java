@@ -41,6 +41,9 @@ public class ModeloVision extends ViewModel {
     private final MutableLiveData<String> muttextSelectD = new MutableLiveData<>("");
     private final MutableLiveData<String> muttextSelectF = new MutableLiveData<>("");
     private final MutableLiveData<String> muttextSelectG = new MutableLiveData<>("");
+    private final MutableLiveData<String> muttextSelectE = new MutableLiveData<>("");
+    private final MutableLiveData<String> muttextSelectS = new MutableLiveData<>("");
+
     private final MutableLiveData<Integer> mutnumSelect = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> origen = new MutableLiveData<>(0);
     private final MutableLiveData<String> consuIni = new MutableLiveData<>("");
@@ -51,12 +54,16 @@ public class ModeloVision extends ViewModel {
     public MutableLiveData<String> pieLam = new MutableLiveData<>("");
     public MutableLiveData<Integer> resIdFig = new MutableLiveData<>(0);
     public MutableLiveData<Integer> resIdLam = new MutableLiveData<>(0);
+    public MutableLiveData<Integer> idFU = new MutableLiveData<>(0);
 
     // Getters
     public LiveData<String> getmuttextSelectD() { return muttextSelectD; }
     public LiveData<String> getmuttextSelectF() { return muttextSelectF; }
     public LiveData<String> getmuttextSelectG() { return muttextSelectG; }
+    public LiveData<String> getmuttextSelectE() { return muttextSelectE; }
+    public LiveData<String> getmuttextSelectS() { return muttextSelectS; }
     public LiveData<Integer> getmutnumSelect() { return mutnumSelect; }
+    public LiveData<Integer> getidFU() { return idFU; }
     public LiveData<Integer> getOrigen() { return origen; }
     public LiveData<String> getConsuIni() { return consuIni; }
     public LiveData<List<criterioGeneral>> getTcritSelect2() { return tcritSelect2; }
@@ -70,6 +77,8 @@ public class ModeloVision extends ViewModel {
     public void setmuttextSelectD(String v) { muttextSelectD.setValue(v); }
     public void setmuttextSelectF(String v) { muttextSelectF.setValue(v); }
     public void setmuttextSelectG(String v) { muttextSelectG.setValue(v); }
+    public void setmuttextSelectE(String v) { muttextSelectE.setValue(v); }
+    public void setmuttextSelectS(String v) { muttextSelectS.setValue(v); }
     public void setmutnumSelect(int v) { mutnumSelect.setValue(v); }
     public void setOrigen(int v) { origen.setValue(v); }
     public void setConsuIni(String v) { consuIni.setValue(v); }
@@ -79,6 +88,8 @@ public class ModeloVision extends ViewModel {
     public void setPieLam(String v) { pieLam.setValue(v); }
     public void setresIdFig(int v) { resIdFig.setValue(v); }
     public void setresIdLam(int v) { resIdLam.setValue(v); }
+    public void setidFU(int v) { idFU.setValue(v); }
+
     public void setAllGeneros(List<genero> v) { allGeneros.setValue(v); }
 
     public void obtenerOpcionesAsync(int t) {
@@ -168,13 +179,20 @@ public class ModeloVision extends ViewModel {
                 android.database.Cursor c = db.rawQuery(q, null);
                 if (c.moveToFirst()) {
                     do {
-                        String nA = c.getString(11); String nB = c.getString(12);
+                        String nA = c.getString(11);
+                        String nB = c.getString(12);
                         if (nA != null && nA.length() > 4) nA = nA.substring(0, nA.length() - 4);
                         if (nB != null && nB.length() > 4) nB = nB.substring(0, nB.length() - 4);
                         int rA = r.getIdentifier(nA, "drawable", pkg);
                         int rB = r.getIdentifier(nB, "drawable", pkg);
                         if (rA == 0) rA = r.getIdentifier("flora/0", "drawable", pkg);
-                        resList.add(new planta(c.getInt(0), c.getInt(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getInt(6), c.getInt(7), c.getInt(8), c.getInt(9), c.getInt(10), c.getString(11), c.getString(12), rA, rB != 0 ? rB : rA, c.getInt(13), c.getString(14), c.getInt(15)));
+                        resList.add(new planta(c.getInt(0), c.getInt(1),
+                                c.getString(2), c.getString(3), c.getString(4),
+                                c.getString(5), c.getInt(6), c.getInt(7),
+                                c.getInt(8), c.getInt(9), c.getInt(10),
+                                c.getString(11), c.getString(12),
+                                rA, rB != 0 ? rB : rA,
+                                c.getInt(13), c.getString(14), c.getInt(15)));
                     } while (c.moveToNext());
                 }
                 c.close();

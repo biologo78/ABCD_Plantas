@@ -36,6 +36,7 @@ import com.ajfm.abcd_plantas.modelos.planta;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import androidx.lifecycle.ViewModelProvider;
 
 public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickListener {
 
@@ -55,6 +56,10 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
     //private String str;
     private Button btnIr;
     private ModeloVision viewModel;
+    private String tD = "<->", tF = "<->", tG = "<->";
+    private int idFU = 0;
+
+
 
     public zz_1_Fichas() {
         // Required empty public constructor
@@ -63,14 +68,15 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Log.d("onde", "Entro en onCreate zz_1");
-        Log.d("onde", "Salgo en onCreate zz_1");
+        Log.d("compro", "Entro en onCreate zz_1");
+        viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
+        Log.d("compro", "Salgo en onCreate zz_1");
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        Log.d("onde", "Entro en onCreateView zz_1");
+        Log.d("compro", "Entro en onCreateView zz_1");
 
         View view = inflater.inflate(R.layout.fragment_zz_1_fichas, container, false);
 
@@ -95,15 +101,8 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
             }
         });
 
-        /* 
-        if (!consultaGlobal.equals(acero)){
-            allPlantasUsar.clear();
-            ...
-        } 
-        */
-
         // Inflate the layout for this fragment
-        Log.d("onde", "Salgo en onCreateView zz_1");
+        Log.d("compro", "Salgo en onCreateView zz_1");
 
         return view;
     }
@@ -111,7 +110,7 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        Log.d("onde", "Entro en onViewCreated zz_1");
+        Log.d("compro", "Entro en onViewCreated zz_1");
 
         viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
 
@@ -123,11 +122,39 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
         mAdapter.setOnItemClickListener(this);
         mRecyclerView.setItemAnimator(new DefaultItemAnimator());
 
+        viewModel.getmuttextSelectD().observe(getViewLifecycleOwner(), val -> tD = val);
+        viewModel.getmuttextSelectG().observe(getViewLifecycleOwner(), val2 -> tG = val2);
+        viewModel.getmuttextSelectF().observe(getViewLifecycleOwner(), val -> tF = val != null ? val : "");
+
+        // Observamos el ID de la familia. Este es el disparador fiable para la búsqueda.
+        viewModel.getidFU().observe(getViewLifecycleOwner(), fu -> {
+            idFU = fu != null ? fu : 0;
+            Log.d("compro", "zz_1: Nuevo idFU recibido: " + idFU);
+
+            if (idFU > 0) {
+                if (todasPlantas == null) {
+                    Log.e("compro", "zz_1: Base de datos null");
+                    return;
+                }
+
+                // Usamos el ID directamente en la consulta, que es mucho más rápido y seguro
+                consultaGlobal = "select * from planta where id_en_FUClave = " + idFU + " ORDER by Nombre_cientifico";
+                
+                view.postDelayed(() -> {
+                    if (isAdded() && getActivity() != null) {
+                        Log.d("compro", "Ejecutando búsqueda por ID: " + idFU);
+                        viewModel.realizarBusquedaAsync(todasPlantas, consultaGlobal, getResources(), getActivity().getPackageName());
+                    }
+                }, 300);
+            }
+        });
+
         viewModel.getResultadosBusqueda().observe(getViewLifecycleOwner(), plantas -> {
             allPlantasUsar.clear();
             allPlantasUsar.addAll(plantas);
             mAdapter.notifyDataSetChanged();
-            
+
+            Log.d("compro", "Salgo en onViewCreated zz_1");
             String info = "Hay " + allPlantasUsar.size() + " fichas";
             tV2.setText(info);
             
@@ -136,23 +163,32 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
             }
         });
 
-        if (!consultaGlobal.equals(acero)){
-            Log.d("concol","ConsultaGlobal: " + consultaGlobal);
-            viewModel.realizarBusquedaAsync(todasPlantas, consultaGlobal, getResources(), getActivity().getPackageName());
-        }
+        Log.d("compro", "Salgo en onViewCreated zz_1");
+    }
 
-        Log.d("onde", "Salgo en onViewCreated zz_1");
+    private String extraerTextoLimpio(String item) {
+        if (item == null || item.isEmpty()) return "";
+        
+        // 1. Quitar números y símbolos del principio (ej: "7. Rutáceas" -> "Rutáceas")
+        int i = 0;
+        while (i < item.length() && !Character.isLetter(item.charAt(i))) i++;
+        String texto = i < item.length() ? item.substring(i).trim() : item.trim();
+        
+        // 2. Quitar acentos (ej: "Rutáceas" -> "Rutaceas")
+        texto = java.text.Normalizer.normalize(texto, java.text.Normalizer.Form.NFD);
+        texto = texto.replaceAll("\\p{M}", "");
+        
+        return texto;
     }
 
 
     @Override
     public void onResume() {
         super.onResume();
-        Log.d("onde", "Entro en onResume zz_1 -----------------------------------");
+        Log.d("compro", "Entro en onResume zz_1 -----------------------------------");
         String info = "Hay " + Integer.toString(allPlantasUsar.size()) + " fichas";
-        Log.d("recy",info);
         tV2.setText(info);
-        Log.d("onde", "Salgo en onResume zz_1 --------------------------------------");
+        Log.d("compro", "Salgo en onResume zz_1 --------------------------------------");
 
     }
     /* 
@@ -164,30 +200,32 @@ public class zz_1_Fichas extends Fragment implements FichaAdaptador.OnItemClickL
     @Override
     public void onPause() {
         super.onPause();
-        Log.d("onde", "Entro en onPause zz_1");
-        Log.d("onde", "Salgo en onPause zz_1");
+        Log.d("compro", "Entro en onPause zz_1");
+        Log.d("compro", "Salgo en onPause zz_1");
 
     }
 
     @Override
     public void onStop() {
         super.onStop();
-        Log.d("onde", "Entro en onStop zz_1");
-        Log.d("onde", "Salgo en onStop zz_1");
+        Log.d("compro", "Entro en onStop zz_1");
+        Log.d("compro", "Salgo en onStop zz_1");
 
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
-        Log.d("onde", "Entro en onDestroy zz_1");
-        Log.d("onde", "Salgo en onDestroy zz_1");
+        Log.d("compro", "Entro en onDestroy zz_1");
+        Log.d("compro", "Salgo en onDestroy zz_1");
 
     }
 
     @Override
     public void OnItemClick(View v, int position) {
-        Toast.makeText(getContext(), "Pulsado sobre " + allPlantasUsar.get(position).getmNombreCientifico(), Toast.LENGTH_SHORT).show();
-        Log.d("click", "Pulsado sobre " + allPlantasUsar.get(position).getmNombreCientifico());
+        planta p = allPlantasUsar.get(position);
+        viewModel.setPlantaSeleccionada(p);
+        Toast.makeText(getContext(), "Seleccionada: " + p.getmNombreCientifico(), Toast.LENGTH_SHORT).show();
+        Log.d("compro", "Pulsado sobre " + p.getmNombreCientifico());
     }
 }

@@ -63,7 +63,7 @@
             android:layout_weight="1"
             android:background="@color/design_default_color_primary_variant"
             android:gravity="center"
-            android:text="WEB"
+            android:text="WEBo"
             android:textColor="@color/ama_claro"
             android:textSize="34sp"
             android:textStyle="bold" />

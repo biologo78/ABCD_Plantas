@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ABCD-Plantas</string>
+    <string name="app_name">ABCD-8.Plantas</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="fichas">Fichas</string>
     <string name="g_neros">Géneros</string>
@@ -71,4 +71,7 @@
     <string name="destino_1">Destino 1</string>
     <string name="criterio_1">Criterio 1</string>
     <string name="buscando">Buscando</string>
+    <string name="verfig">Ver Figura</string>
+    <string name="verlam">Ver Lámina</string>
+    <string name="fin_clasificacion">Se ha alcanzado el final de la clasificación.\nNo hay más criterios.</string>
 </resources>

@@ -20,7 +20,7 @@ public class SplashActivity extends AppCompatActivity {
     public static List<IdsGenero> allGenerosUnic = new ArrayList<>();
     
     // Otros estados globales
-    public final static String acero = "Vengo vacio";
+    public final static String acero = "Vengo vacio¡¡";
     public static String consultaGlobal = acero;
     public static int idFamiliaGlobalClave = 0;
     public static String nombGeneroGlobal = acero;

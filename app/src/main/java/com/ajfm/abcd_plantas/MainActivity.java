@@ -69,7 +69,7 @@ public class MainActivity extends AppCompatActivity {
         myViewPager2 = findViewById(R.id.viewPager2);
         myViewPager2.setOrientation(ViewPager2.ORIENTATION_HORIZONTAL);
         myAdapter = new ViewPagerAdapter2(getSupportFragmentManager(), getLifecycle());
-        myViewPager2.setOffscreenPageLimit(10);
+        myViewPager2.setOffscreenPageLimit(5);
         myViewPager2.setAdapter(myAdapter);
 
         new TabLayoutMediator(tabLayout, myViewPager2, (tab, position) -> tab.setText(labels[position])).attach();
