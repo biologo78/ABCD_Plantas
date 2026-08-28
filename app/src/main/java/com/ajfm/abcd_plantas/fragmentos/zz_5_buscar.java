@@ -158,7 +158,7 @@ public class zz_5_buscar extends Fragment implements AdapBusqueda.OnItemClickLis
                         Bundle bundle = new Bundle();
                         bundle.putString("consulta", consultaCrear);
                         requireActivity().getSupportFragmentManager().setFragmentResult("key", bundle);
-                        tabLayout.selectTab(tabLayout.getTabAt(0));
+                        tabLayout.selectTab(tabLayout.getTabAt(3));
                     }
                 });
             } else {

@@ -49,6 +49,7 @@ public class ModeloVision extends ViewModel {
     private final MutableLiveData<String> consuIni = new MutableLiveData<>("");
     private final MutableLiveData<List<criterioGeneral>> tcritSelect2 = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<List<Integer>> tfines = new MutableLiveData<>(new ArrayList<>());
+    private final MutableLiveData<Integer> lastTab = new MutableLiveData<>(0);
 
     public MutableLiveData<String> pieFig = new MutableLiveData<>("");
     public MutableLiveData<String> pieLam = new MutableLiveData<>("");
@@ -68,6 +69,7 @@ public class ModeloVision extends ViewModel {
     public LiveData<String> getConsuIni() { return consuIni; }
     public LiveData<List<criterioGeneral>> getTcritSelect2() { return tcritSelect2; }
     public LiveData<List<Integer>> gettfines() { return tfines; }
+    public LiveData<Integer> getLastTab() { return lastTab; }
     public LiveData<String> getPieFig() { return pieFig; }
     public LiveData<String> getPieLam() { return pieLam; }
     public LiveData<Integer> getResIdFig() { return resIdFig; }
@@ -84,6 +86,7 @@ public class ModeloVision extends ViewModel {
     public void setConsuIni(String v) { consuIni.setValue(v); }
     public void setTcritSelect2(List<criterioGeneral> v) { tcritSelect2.setValue(v); }
     public void settfines(List<Integer> v) { tfines.setValue(v); }
+    public void setLastTab(int v) { lastTab.setValue(v); }
     public void setPieFig(String v) { pieFig.setValue(v); }
     public void setPieLam(String v) { pieLam.setValue(v); }
     public void setresIdFig(int v) { resIdFig.setValue(v); }
@@ -243,7 +246,13 @@ public class ModeloVision extends ViewModel {
             List<IdsGenero> res = new ArrayList<>();
             try {
                 android.database.Cursor c = db.rawQuery(q, null);
-                if (c.moveToFirst()) { do { res.add(new IdsGenero(c.getLong(0), c.getLong(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getString(6), c.getString(7), c.getString(8), c.getLong(9), c.getInt(10))); } while (c.moveToNext()); }
+                if (c.moveToFirst()) {
+                    do { res.add(new IdsGenero(c.getLong(0),
+                        c.getLong(1), c.getString(2), c.getString(3),
+                        c.getString(4), c.getString(5), c.getString(6),
+                        c.getString(7), c.getString(8), c.getLong(9),
+                        c.getInt(10))); }
+                while (c.moveToNext()); }
                 c.close();
             } catch(Exception e) {}
             new Handler(Looper.getMainLooper()).post(() -> cb.onResult(res));

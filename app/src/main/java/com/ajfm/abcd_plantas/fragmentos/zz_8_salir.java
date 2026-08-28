@@ -1,5 +1,6 @@
 package com.ajfm.abcd_plantas.fragmentos;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -12,8 +13,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.ajfm.abcd_plantas.MainActivity;
+import com.ajfm.abcd_plantas.ModeloVision;
 import com.ajfm.abcd_plantas.R;
+import com.ajfm.abcd_plantas.SplashActivity;
 //import com.ajfm.abcd_plantas.interfaces.IReceptor;
 //import com.ajfm.abcd_plantas.interfaces.IRemitente;
 
@@ -29,6 +34,7 @@ public class zz_8_salir extends Fragment {
     private TextView tV8, tV88;
     private Button btn8;
     private LinearLayoutCompat ll08;
+    private ModeloVision viewModel;
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -62,12 +68,42 @@ public class zz_8_salir extends Fragment {
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
+    public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
+        viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        mostrarDialogoSalida();
+    }
+
+    private void mostrarDialogoSalida() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Cerrar Aplicación")
+                .setMessage("¿Desea salir de ABCD Plantas?")
+                .setCancelable(false)
+                .setPositiveButton("Sí, salir", (dialog, which) -> {
+                    Log.d("salir", "Cerrando aplicación ordenadamente...");
+                    // 1. Cerrar base de datos
+                    if (SplashActivity.todasPlantas != null && SplashActivity.todasPlantas.isOpen()) {
+                        SplashActivity.todasPlantas.close();
+                    }
+                    // 2. Finalizar actividad y liberar recursos
+                    if (getActivity() != null) {
+                        getActivity().finishAffinity();
+                        System.exit(0);
+                    }
+                })
+                .setNegativeButton("Cancelar", (dialog, which) -> {
+                    // Volver a la última pestaña guardada en el ViewModel
+                    if (MainActivity.myViewPager2 != null && viewModel != null) {
+                        Integer last = viewModel.getLastTab().getValue();
+                        MainActivity.myViewPager2.setCurrentItem(last != null ? last : 0);
+                    }
+                })
+                .show();
     }
 
     @Override
@@ -101,6 +137,12 @@ public class zz_8_salir extends Fragment {
         });*/
     }
 /*
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
+    }
+
     @Override
     public void onResume() {
         super.onResume();

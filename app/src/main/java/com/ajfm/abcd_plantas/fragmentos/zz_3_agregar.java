@@ -21,9 +21,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.ajfm.abcd_plantas.ModeloVision;
 import com.ajfm.abcd_plantas.R;
-import com.ajfm.abcd_plantas.modelos.planta;
 import com.bumptech.glide.Glide;
-import com.squareup.picasso.Picasso;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,7 +55,7 @@ public class zz_3_agregar extends Fragment {
         // Inflate the layout for this fragment
         Log.d("life","Entrando en zz_6... onCreateView");
         Log.d("life","Saliendo de zz_6... onCreateView");
-        return inflater.inflate(R.layout.fragment_zz_6_agregar, container, false);
+        return inflater.inflate(R.layout.fragment_zz_3_agregar, container, false);
     }
 
     @Override

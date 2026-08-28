@@ -59,12 +59,6 @@ public class ViewPagerAdapter2 extends FragmentStateAdapter {
                 fragment = new zz_5_buscar();
                 break;
             case 7:
-                fragment = new zz_7_cambiar();
-                break;
-            case 8:
-                fragment = new zz_3_agregar();
-                break;
-            case 9:
                 fragment = new zz_8_salir();
                 break;
             default:
@@ -78,7 +72,7 @@ public class ViewPagerAdapter2 extends FragmentStateAdapter {
     }
     @Override
     public int getItemCount() {
-        return 10;
+        return 8;
     }
 
 }

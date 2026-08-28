@@ -115,6 +115,8 @@ public class zz_4_webFrag extends Fragment {
             String trasPunto = gRaw.substring(gRaw.indexOf(".") + 1).trim();
             String[] partes = trasPunto.split("\\s+");
             if (partes.length > 0) genero = partes[0];
+        } else if (gRaw != null && !gRaw.isEmpty()) {
+            genero = gRaw;
         }
 
         String especie = "";
@@ -123,6 +125,8 @@ public class zz_4_webFrag extends Fragment {
             String[] partes = trasPunto.split("\\s+");
             if (partes.length >= 2 && partes[0].endsWith(".")) especie = partes[1];
             else if (partes.length > 0) especie = partes[0];
+        } else if (eRaw != null && !eRaw.isEmpty()) {
+            especie = eRaw;
         }
 
        /* String sub = "";

@@ -50,10 +50,6 @@ public class zz_9_figuraminas extends Fragment {
         tit1 = view.findViewById(R.id.titulo1);
         tit2 = view.findViewById(R.id.titulo2);
 
-        //imV1.setOnClickListener(this::onClick);
-        //imV2.setOnClickListener(this::onClick);
-        //tit1.setOnClickListener(this::onClick);
-        //tit2.setOnClickListener(this::onClick);
         tit1.setOnClickListener(alternarImagenes);
         tit2.setOnClickListener(alternarImagenes);
         imV1.setOnClickListener(alternarImagenes);

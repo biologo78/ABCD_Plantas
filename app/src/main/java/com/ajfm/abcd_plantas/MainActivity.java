@@ -31,7 +31,7 @@ public class MainActivity extends AppCompatActivity {
     public static ViewPagerAdapter2 myAdapter;
 
     private final String[] labels = new String[]{"Inicio", "Clasificar", "Fig/Lám","Fichas", "Género",
-            "Ver en Web", "Buscar", "Editar", "Agregar","Salir"};
+            "Ver en Web", "Buscar en fichas", "Salir"};
 
     private ModeloVision viewModel;
 
@@ -73,5 +73,17 @@ public class MainActivity extends AppCompatActivity {
         myViewPager2.setAdapter(myAdapter);
 
         new TabLayoutMediator(tabLayout, myViewPager2, (tab, position) -> tab.setText(labels[position])).attach();
+
+        // Registramos un callback para guardar la última pestaña visitada (que no sea Salir)
+        myViewPager2.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                super.onPageSelected(position);
+                // Si la posición no es la 7 (Salir ahora es la séptima tras ocultar dos), la guardamos
+                if (position != 7) {
+                    viewModel.setLastTab(position);
+                }
+            }
+        });
     }
 }

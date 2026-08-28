@@ -1,14 +1,14 @@
 package com.ajfm.abcd_plantas.fragmentos;
 
 import static com.ajfm.abcd_plantas.MainActivity.tabLayout;
-import static com.ajfm.abcd_plantas.SplashActivity.idFamiliaGlobalClave;
-import static com.ajfm.abcd_plantas.SplashActivity.nombGeneroGlobal;
+//import static com.ajfm.abcd_plantas.SplashActivity.nombGeneroGlobal;
 
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -22,28 +22,34 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ajfm.abcd_plantas.ModeloVision;
+import com.ajfm.abcd_plantas.PlantasRepository;
 import com.ajfm.abcd_plantas.R;
 import com.ajfm.abcd_plantas.adaptadores.AdaptadorGenero;
+import com.ajfm.abcd_plantas.modelos.IdsGenero;
 import com.ajfm.abcd_plantas.modelos.genero;
+import com.squareup.picasso.Picasso;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemClickListener {
 
-    private TextView tVgen;
+    private TextView tVgen, tV33;
     private RecyclerView gRecyclerViewG;
-    private RecyclerView.LayoutManager glayoutManagerG;
     private AdaptadorGenero gAdapterG;
     public static List<genero> hallados;
-    public static String genYesp;
+    private String genYesp;
     private LinearLayoutCompat ll03;
-
-    //private IRemitente emisor3;
-    //private IReceptor receptor3;
-    private TextView tV3;
     private FragmentContainerView fragment_container_view_tag;
     private ModeloVision viewModel;
+    private String tD = "<->", tF = "<->", tG = "<->";
+    private String pieLam = "Flora Ibérica", pieFig = "Abreviaturas";
+    private int resIdLam = 0, resIdFig = 0;
+    private int idFU = 0;
+    private int nS = 0;
+    private int origen;
+
+    private int defFlora, defAbrv;
 
     public zz_6_generoFrag() {
 
@@ -53,14 +59,8 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Log.d("onde", "Entro en onCreate zz_3 ===================================");
+        viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
         hallados = new ArrayList<>();
-
-/*        getParentFragmentManager().setFragmentResultListener("key5", this, new FragmentResultListener() {
-            @Override
-            public void onFragmentResult(@NonNull String requestKey, @NonNull Bundle result) {
-                String cCrear = result.getString("conCre");
-            }
-        });*/
 
         Log.d("onde", "Salgo de onCreate zz_3");
     }
@@ -68,79 +68,55 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        Log.d("onde", "Entro en onCreateView zz_3-------------------------");
-        // Inflate the layout for this fragment
-        Log.d("life","Entrando en zz_3... onCreateView");
-
-
-        View view = inflater.inflate(R.layout.fragment_zz_3_generofrag, container, false);
-        tVgen = (TextView) view.findViewById(R.id.tVgen);
-
-
-        Log.d("onde", "Salgo de onCreateView zz_3");
-        Log.d("life","Saliendo de zz_3... onCreateView");
+        View view = inflater.inflate(R.layout.fragment_zz_6_generofrag, container, false);
+        tVgen = view.findViewById(R.id.tVgen);
+        tV33 = (TextView) view.findViewById(R.id.tV3);
+        ll03 = view.findViewById(R.id.ll03);
         return view;
-    }
-
-    @Override
-    public void onStart() {
-        super.onStart();
-        Log.d("onde", "Entro en onStart zz_3");
-        // Se cargará a través del observador en onViewCreated
-        Log.d("onde", "Salgo en onStart zz_3");
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         Log.d("onde", "Entro en onViewCreated zz_3");
-        
+
         viewModel = new ViewModelProvider(requireActivity()).get(ModeloVision.class);
 
-        ll03 = view.findViewById(R.id.ll03);
-        ll03.setVisibility(View.INVISIBLE);
-
-        //Este LinearLayoutCompat no es visible porque lo usé para las pruebas de las interfaces, contiene un textview y un boton
-        //para enviar a la interface el dato que se elija, como en realidad no ha hecho falta porque el envío lo he incluido
-        //en el AdaptadorGenero no quiero eliminarlo por si vuelve a fallar, para volverlo a mostrar hay que hacerlo visible y
-        //modificar los Constraint en el XML , lo que hay debajo 'tapa' el LLC y hay que cambiar su Top_ofTopof ="parent"
-        //por Top_ofBottomof = "@id/linearLayoutCompat
-
-        tV3 = (TextView) view.findViewById(R.id.tV3);
-        fragment_container_view_tag = view.findViewById(R.id.fragment_container_view_tag);
-        /*Button btnSender2 = view.findViewById(R.id.button3);
-        btnSender2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                emisor3.dataSended(gener);
-                int pos = tabLayout.getSelectedTabPosition();
-                tabLayout.selectTab(tabLayout.getTabAt(pos + 1));
-                tV3.setText(Integer.toString(pos));
-            }
-        });*/
+        //ll03.setVisibility(View.GONE);
 
         gRecyclerViewG = (RecyclerView) view.findViewById(R.id.rCy);
         gRecyclerViewG.setHasFixedSize(true); //si sabemos que no va a zz_7_cambiar de tamaño
         gRecyclerViewG.setItemAnimator(new DefaultItemAnimator());
 
-        glayoutManagerG = new LinearLayoutManager(getContext());
+        RecyclerView.LayoutManager glayoutManagerG = new LinearLayoutManager(getContext());
         gRecyclerViewG.setLayoutManager(glayoutManagerG);
         gAdapterG = new AdaptadorGenero(hallados);
         gRecyclerViewG.setAdapter(gAdapterG);
         gAdapterG.setOnItemClickListener(this);
 
-        viewModel.getAllGeneros().observe(getViewLifecycleOwner(), generos -> {
-            obtenerGeneros(idFamiliaGlobalClave, generos);
-        });
+        viewModel.getmuttextSelectD().observe(getViewLifecycleOwner(), val -> tD = val);
+        viewModel.getmuttextSelectF().observe(getViewLifecycleOwner(), val1 -> tF = val1);
+        viewModel.getmuttextSelectG().observe(getViewLifecycleOwner(), val2 -> tG = val2);
+        viewModel.getidFU().observe(getViewLifecycleOwner(), fu -> idFU = fu != null ? fu : 0);
+        viewModel.getmutnumSelect().observe(getViewLifecycleOwner(), val3 -> nS = val3);
+        viewModel.getOrigen().observe(getViewLifecycleOwner(), val4 -> origen = val4 != null ? val4 : 9);
+        viewModel.getidFU().observe(getViewLifecycleOwner(), fu -> idFU = fu != null ? fu : 0);
 
+    }
+
+    private void actualizarUI() {
+        List<genero> todosGeneros = PlantasRepository.getInstance().allGeneros;
+        hallados = obtenerGeneros(idFU, todosGeneros);
         int hay = hallados.size();
-        if (hay>0){
+        if (hay > 0) {
             String heys = Integer.toString(hay);
-            String str = "Hay " + heys + " géneros en total";
+            String str = "Hay " + heys + " géneros en total en la familia " + tF;
+            String str2 = "Familia de búsqueda " + tF;
+            tV33.setText(str2);
             tVgen.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
             tVgen.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             tVgen.setText(str);
-            Log.d("onde", "Salgo de onViewCreated zz_3");
+
         } else {
             String str = "No hay ninguna familia seleccionada";
             tVgen.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
@@ -148,18 +124,26 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
             tVgen.setText(str);
         }
         Log.d("onde", "Salgo en onViewCreated zz_3");
-
     }
 
     @Override
     public void OnItemClick(View v, int position) {
         Log.d("onde", "Entro en onItemClick zz_3");
 
-        if (hallados.size() > 0) {
+        if (!hallados.isEmpty()) {
             genYesp = hallados.get(position).getgGeneroyFamilia();
+            //nombGeneroGlobal = hallados.get(position).getgGeneroyFamilia();
+            if (genYesp != null && genYesp.contains(" ")) {
+                // Si contiene espacios, separamos
+                String[] partes = genYesp.trim().split("\\s+");
 
-            nombGeneroGlobal = hallados.get(position).getgGeneroyFamilia();
-
+                if (partes.length >= 1) viewModel.setmuttextSelectG(partes[0]); // Género
+                if (partes.length >= 2) viewModel.setmuttextSelectE(partes[1]); // Especie
+            } else if (genYesp != null && !genYesp.isEmpty()) {
+                // Si solo hay una palabra, es el Género
+                viewModel.setmuttextSelectG(genYesp);
+                viewModel.setmuttextSelectE(""); // Limpiamos especie
+            }
             int pos = tabLayout.getSelectedTabPosition();
             tabLayout.selectTab(tabLayout.getTabAt(pos + 1));
             Log.d("culo", "Genero y especie elegido: " + genYesp);
@@ -168,6 +152,7 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
         }
         Log.d("onde", "Salgo en onItemClick zz_3");
     }
+
     private List<genero> obtenerGeneros(int fimili, List<genero> todosGeneros) {
         Log.d("onde", "Entro en obtenerGeneros zz_3");
         List<genero> hallando = new ArrayList<>();
@@ -201,41 +186,6 @@ public class zz_6_generoFrag extends Fragment implements AdaptadorGenero.OnItemC
     @Override
     public void onResume() {
         super.onResume();
-        Log.d("onde", "Entro en onResume zz_3");
-
-        /* requireActivity().getSupportFragmentManager().setFragmentResultListener("key3", this, new FragmentResultListener() {
-            @Override
-            public void onFragmentResult(@NonNull String requestKey, @NonNull Bundle result) {
-                int faml = result.getInt("idFamilia");
-                Toast.makeText(getContext(), "Recibido de FragmentManager correcto, con key3 y list(idFamilia)= " + faml, Toast.LENGTH_SHORT).show();
-                obtenerGeneros(faml);
-            }
-        });*/
-
-        Log.d("onde", "Salgo en onResume zz_3");
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        Log.d("onde", "Entro en onPause zz_3");
-        Log.d("onde", "Salgo en onPause zz_3");
-
-    }
-
-    @Override
-    public void onStop() {
-        super.onStop();
-        Log.d("onde", "Entro en onStop zz_3");
-        Log.d("onde", "Salgo en onStop zz_3");
-
-    }
-
-    @Override
-    public void onDestroy() {
-        super.onDestroy();
-        Log.d("onde", "Entro en onDestroy zz_3");
-        Log.d("onde", "Salgo en onDestroy zz_3");
-
+        actualizarUI();
     }
 }
