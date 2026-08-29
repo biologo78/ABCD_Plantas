@@ -1,0 +1,639 @@
+[
+	{
+		"id": "mas-vale-tarde-que-nunca",
+		"refran": "Más vale tarde que nunca",
+		"significado": "La tardanza en hacer algo es mejor que no hacerlo nunca",
+		"tipo": "refrán",
+		"origen": "España"
+	},
+	{
+		"id": "barriga-llena-corazon-contento",
+		"refran": "Barriga llena, corazón contento",
+		"significado": "Cuando se tiene lo necesario para comer, se es feliz",
+		"tipo": "dicho",
+		"origen": "España"
+	},
+	{
+		"id": "no-hay-dos-sin-tres",
+		"refran": "No hay dos sin tres",
+		"significado": "Si algo sucede dos veces, probablemente sucederá una tercera",
+		"tipo": "refrán",
+		"origen": "España"
+	},
+	{
+		"id": "cada-maestrillo-tiene-su-librillo",
+		"refran": "Cada maestrillo tiene su librillo",
+		"significado": "Cada persona tiene su forma particular de hacer las cosas",
+		"tipo": "refrán",
+		"origen": "España"
+	},
+	{
+		"id": "dios-aprieta-pero-no-ahorca",
+		"refran": "Dios aprieta pero no ahorca",
+		"significado": "La vida nos presenta dificultades pero no imposibles",
+		"tipo": "refrán",
+		"origen": "España"
+	},
+	{
+		"id": "el-que-rie-el-ultimo-rie-mejor",
+		"refran": "El que ríe el último, ríe mejor",
+		"significado": "La satisfacción verdadera viene al final",
+		"tipo": "dicho",
+		"origen": "España"
+	},
+	{
+		"id": "del-arbol-caido-todos-hacen-lena",
+		"refran": "Del árbol caído todos hacen leña",
+		"significado": "Cuando alguien cae, muchos se aprovechan de él",
+		"tipo": "refrán",
+		"origen": "España"
+	},
+	{
+		"id": "mas-falta-te-hace-un-ojo-de-buen-cubero",
+		"refran": "Más falta te hace un ojo de buen cubero",
+		"significado": "Es mejor tener buen criterio que precisión exacta",
+		"tipo": "refrán",
+		"origen": "España"
+	},
+	{
+		"id": "quien-siembra-vientos-cosecha-tempestades",
+		"refran": "Quien siembra vientos cosecha tempestades",
+		"significado": "Las malas acciones traen consecuencias negativas",
+		"tipo": "refrán",
+		"origen": "España"
+	},
+	{
+		"id": "mas-sabe-el-diablo-por-viejo-que-por-diablo",
+		"refran": "Más sabe el diablo por viejo que por diablo",
+		"significado": "La experiencia es más valiosa que la astucia",
+		"tipo": "refrán",
+		"origen": "España"
+	},
+	{
+		"id": "no-hay-mal-que-dure-cien-anos-argentina",
+		"refran": "No hay mal que dure cien años ni cuerpo que lo aguante",
+		"significado": "Ningún sufrimiento es eterno",
+		"tipo": "refrán",
+		"origen": "Argentina"
+	},
+	{
+		"id": "boludo-te-estas-pasando-de-rosca",
+		"refran": "Boludo, te estás pasando de rosca",
+		"significado": "Bromear en exceso puede molestar",
+		"tipo": "dicho",
+		"origen": "Argentina"
+	},
+	{
+		"id": "viejo-verde-peligro",
+		"refran": "Viejo verde, peligro",
+		"significado": "Los ancianos que actúan como jóvenes pueden ser peligrosos",
+		"tipo": "dicho",
+		"origen": "Argentina"
+	},
+	{
+		"id": "che-vos-estas-en-la-tuya",
+		"refran": "Che, ¿vos estás en la tuya?",
+		"significado": "¿Estás distraído o no entiendes?",
+		"tipo": "dicho",
+		"origen": "Argentina"
+	},
+	{
+		"id": "mas-pajaro-en-mano-cien-volando",
+		"refran": "Más vale pájaro en mano que cien volando",
+		"significado": "Es mejor lo seguro que lo posible",
+		"tipo": "refrán",
+		"origen": "Colombia"
+	},
+	{
+		"id": "la-plata-no-es-la-felicidad",
+		"refran": "La plata no es la felicidad",
+		"significado": "El dinero no trae la verdadera satisfacción",
+		"tipo": "dicho",
+		"origen": "Colombia"
+	},
+	{
+		"id": "estar-entre-espada-y-pared",
+		"refran": "Estar entre la espada y la pared",
+		"significado": "Estar en una situación difícil sin salida fácil",
+		"tipo": "dicho",
+		"origen": "Colombia"
+	},
+	{
+		"id": "ama-la-verdad-miente-la-mentira",
+		"refran": "Ama la verdad y miente la mentira",
+		"significado": "Valora la honestidad sobre todo",
+		"tipo": "refrán",
+		"origen": "Perú"
+	},
+	{
+		"id": "en-tiempos-crisis-cualquier-trabajo-bueno",
+		"refran": "En tiempos de crisis, cualquier trabajo es bueno",
+		"significado": "Cuando faltan recursos, no se puede ser selectivo",
+		"tipo": "dicho",
+		"origen": "Perú"
+	},
+	{
+		"id": "andas-en-la-luna",
+		"refran": "Andas en la luna",
+		"significado": "Estás distraído o desconectado de la realidad",
+		"tipo": "dicho",
+		"origen": "Perú"
+	},
+	{
+		"id": "el-que-no-arriesga-no-gana",
+		"refran": "El que no arriesga no gana",
+		"significado": "Para obtener algo, hay que tomar riesgos",
+		"tipo": "refrán",
+		"origen": "Perú"
+	},
+	{
+		"id": "chisme-al-oido-muerte-al-saber",
+		"refran": "Chisme al oído, muerte al saber",
+		"significado": "Los rumores pueden ser destructivos",
+		"tipo": "dicho",
+		"origen": "Perú"
+	},
+	{
+		"id": "pa-la-lucha",
+		"refran": "Pa' la lucha",
+		"significado": "Expresión de ánimo para enfrentar dificultades",
+		"tipo": "dicho",
+		"origen": "Venezuela"
+	},
+	{
+		"id": "esta-mas-claro-que-el-agua",
+		"refran": "Está más claro que el agua",
+		"significado": "Es obvio o evidente",
+		"tipo": "dicho",
+		"origen": "Venezuela"
+	},
+	{
+		"id": "ta-bueno-ta-bueno",
+		"refran": "Tá' bueno, tá' bueno",
+		"significado": "Expresión de resignación o acuerdo",
+		"tipo": "dicho",
+		"origen": "Venezuela"
+	},
+	{
+		"id": "el-que-no-corre-vuela",
+		"refran": "El que no corre, vuela",
+		"significado": "Hay que moverse rápido o quedarse atrás",
+		"tipo": "refrán",
+		"origen": "Venezuela"
+	},
+	{
+		"id": "cachai",
+		"refran": "Cachai?",
+		"significado": "¿Entiendes? (argot local)",
+		"tipo": "dicho",
+		"origen": "Chile"
+	},
+	{
+		"id": "esta-al-chancho",
+		"refran": "Está al chancho",
+		"significado": "Algo es fácil",
+		"tipo": "dicho",
+		"origen": "Chile"
+	},
+	{
+		"id": "ponte-piola",
+		"refran": "Ponte piola",
+		"significado": "Sé astuto o cuidadoso",
+		"tipo": "dicho",
+		"origen": "Chile"
+	},
+	{
+		"id": "mas-fome-que-funeral-chino",
+		"refran": "Más fome que un funeral chino",
+		"significado": "Algo muy aburrido",
+		"tipo": "dicho",
+		"origen": "Chile"
+	},
+	{
+		"id": "pasarlo-chancho",
+		"refran": "Pasarlo chancho",
+		"significado": "Pasarlo bien, divertirse",
+		"tipo": "dicho",
+		"origen": "Chile"
+	},
+	{
+		"id": "que-tiemblen-malvados",
+		"refran": "Que tiemblen los malvados",
+		"significado": "Expresión de determinación",
+		"tipo": "dicho",
+		"origen": "Cuba"
+	},
+	{
+		"id": "fino-como-aji-picante",
+		"refran": "Fino como un ají picante",
+		"significado": "Alguien es muy astuto",
+		"tipo": "dicho",
+		"origen": "Cuba"
+	},
+	{
+		"id": "no-esta-en-loma-del-queso",
+		"refran": "No está en la loma del queso",
+		"significado": "No entiende la situación",
+		"tipo": "dicho",
+		"origen": "Cuba"
+	},
+	{
+		"id": "mas-claro-que-agua-yeso",
+		"refran": "Más claro que agua de yeso",
+		"significado": "Algo muy evidente",
+		"tipo": "dicho",
+		"origen": "Cuba"
+	},
+	{
+		"id": "acabe-de-sufrir",
+		"refran": "Acabe de sufrir",
+		"significado": "Déjate de lamentarte",
+		"tipo": "dicho",
+		"origen": "Cuba"
+	},
+	{
+		"id": "dale-que-dale",
+		"refran": "Dale que dale",
+		"significado": "Persistencia, no abandonar el esfuerzo",
+		"tipo": "dicho",
+		"origen": "Puerto Rico"
+	},
+	{
+		"id": "eso-esta-mas-claro-clarito",
+		"refran": "Eso está más claro que clarito",
+		"significado": "Es completamente obvio",
+		"tipo": "dicho",
+		"origen": "Puerto Rico"
+	},
+	{
+		"id": "tu-ta-confusio",
+		"refran": "Tú tá' confusío",
+		"significado": "Estás confundido",
+		"tipo": "dicho",
+		"origen": "Puerto Rico"
+	},
+	{
+		"id": "que-vueltas-da-vida",
+		"refran": "Que vueltas da la vida",
+		"significado": "La vida es sorprendente",
+		"tipo": "dicho",
+		"origen": "Puerto Rico"
+	},
+	{
+		"id": "por-si-las-moscas",
+		"refran": "Por si las moscas",
+		"significado": "Por si acaso, por precaución",
+		"tipo": "dicho",
+		"origen": "Puerto Rico"
+	},
+	{
+		"id": "aunque-zorra-vueltas-de-cola-traiciona",
+		"refran": "Aunque la zorra vueltas dé, la cola le traiciona",
+		"significado": "Las personas no pueden ocultar su verdadera naturaleza",
+		"tipo": "refrán",
+		"origen": "República Dominicana"
+	},
+	{
+		"id": "el-que-madruga-dios-ayuda",
+		"refran": "El que madruga, Dios lo ayuda",
+		"significado": "Levantarse temprano trae buenos resultados",
+		"tipo": "refrán",
+		"origen": "República Dominicana"
+	},
+	{
+		"id": "malo-pa-los-nervios",
+		"refran": "Malo pa' los nervios",
+		"significado": "Algo estresante o preocupante",
+		"tipo": "dicho",
+		"origen": "República Dominicana"
+	},
+	{
+		"id": "ta-to-claro",
+		"refran": "Tá' to' claro",
+		"significado": "Todo está entendido",
+		"tipo": "dicho",
+		"origen": "República Dominicana"
+	},
+	{
+		"id": "que-dios-te-parta-un-rayo",
+		"refran": "Que Dios te parta un rayo",
+		"significado": "Expresión de enojo (maldición leve)",
+		"tipo": "dicho",
+		"origen": "República Dominicana"
+	},
+	{
+		"id": "mas-vale-cabeza-raton-cola-leon",
+		"refran": "Más vale ser cabeza de ratón que cola de león",
+		"significado": "Es mejor ser el primero en algo pequeño que lo último en algo grande",
+		"tipo": "refrán",
+		"origen": "Ecuador"
+	},
+	{
+		"id": "nano-que-onda",
+		"refran": "Ñaño, ¿qué onda?",
+		"significado": "Saludo coloquial amistoso",
+		"tipo": "dicho",
+		"origen": "Ecuador"
+	},
+	{
+		"id": "chevere",
+		"refran": "Chevere",
+		"significado": "Bueno, excelente",
+		"tipo": "dicho",
+		"origen": "Ecuador"
+	},
+	{
+		"id": "no-seas-cojudo",
+		"refran": "No seas cojudo",
+		"significado": "No seas tonto",
+		"tipo": "dicho",
+		"origen": "Ecuador"
+	},
+	{
+		"id": "hermano-tocate-los-huevos",
+		"refran": "Hermano, tócate los huevos",
+		"significado": "Expresión de suerte",
+		"tipo": "dicho",
+		"origen": "Ecuador"
+	},
+	{
+		"id": "la-coca-no-es-droga",
+		"refran": "La coca no es droga",
+		"significado": "Tradición ancestral y cultural",
+		"tipo": "dicho",
+		"origen": "Bolivia"
+	},
+	{
+		"id": "pachamama-protege-hijos",
+		"refran": "Pachamama protege a sus hijos",
+		"significado": "La naturaleza cuida a quienes la respetan",
+		"tipo": "refrán",
+		"origen": "Bolivia"
+	},
+	{
+		"id": "no-seas-pendejo",
+		"refran": "No seas pendejo",
+		"significado": "No seas tonto",
+		"tipo": "dicho",
+		"origen": "Bolivia"
+	},
+	{
+		"id": "eso-esta-al-ojo",
+		"refran": "Eso está al ojo",
+		"significado": "Eso es fácil de ver",
+		"tipo": "dicho",
+		"origen": "Bolivia"
+	},
+	{
+		"id": "hermano-toma-asiento",
+		"refran": "Hermano, toma asiento",
+		"significado": "Expresión de bienvenida",
+		"tipo": "dicho",
+		"origen": "Bolivia"
+	},
+	{
+		"id": "nande",
+		"refran": "Ñande",
+		"significado": "Nosotros (guaraní-español)",
+		"tipo": "dicho",
+		"origen": "Paraguay"
+	},
+	{
+		"id": "che-mira-vos",
+		"refran": "Che, mirá vos",
+		"significado": "Oye, mira esto",
+		"tipo": "dicho",
+		"origen": "Paraguay"
+	},
+	{
+		"id": "esta-mas-seco-que-rosca",
+		"refran": "Está más seco que rosca",
+		"significado": "Algo muy seco o aburrido",
+		"tipo": "dicho",
+		"origen": "Paraguay"
+	},
+	{
+		"id": "taita-que-cosa",
+		"refran": "Taita, qué cosa",
+		"significado": "Padre/Señor, qué cosa (mezcla de guaraní)",
+		"tipo": "dicho",
+		"origen": "Paraguay"
+	},
+	{
+		"id": "nde-pora",
+		"refran": "Nde pora",
+		"significado": "Tu suerte (guaraní)",
+		"tipo": "dicho",
+		"origen": "Paraguay"
+	},
+	{
+		"id": "cipote-que-haces",
+		"refran": "Cipote, ¿qué hacés?",
+		"significado": "Niño, ¿qué haces?",
+		"tipo": "dicho",
+		"origen": "Honduras"
+	},
+	{
+		"id": "esa-es-la-onda",
+		"refran": "Ésa es la onda",
+		"significado": "Así es la situación",
+		"tipo": "dicho",
+		"origen": "Honduras"
+	},
+	{
+		"id": "ta-siquiera",
+		"refran": "Tá' siquiera",
+		"significado": "Está bien así",
+		"tipo": "dicho",
+		"origen": "Honduras"
+	},
+	{
+		"id": "dios-bendiga-tu-esfuerzo",
+		"refran": "Dios bendiga tu esfuerzo",
+		"significado": "Expresión de respeto al trabajo ajeno",
+		"tipo": "dicho",
+		"origen": "Honduras"
+	},
+	{
+		"id": "mas-jalador-que-gato-en-balde",
+		"refran": "Más jalador que gato en balde",
+		"significado": "Muy trabajador",
+		"tipo": "dicho",
+		"origen": "Honduras"
+	},
+	{
+		"id": "pupusa-que-no-falla",
+		"refran": "Pupusa que no falla",
+		"significado": "Algo confiable y seguro",
+		"tipo": "dicho",
+		"origen": "El Salvador"
+	},
+	{
+		"id": "ta-de-pura-brujeria",
+		"refran": "Tá' de pura brujería",
+		"significado": "Algo inexplicable",
+		"tipo": "dicho",
+		"origen": "El Salvador"
+	},
+	{
+		"id": "chero-vos-ta-loco",
+		"refran": "Chero, ¿vos tá' loco?",
+		"significado": "Amigo, ¿estás loco?",
+		"tipo": "dicho",
+		"origen": "El Salvador"
+	},
+	{
+		"id": "mas-perdido-talingo-jerusalen",
+		"refran": "Más perdido que talingo en Jerusalén",
+		"significado": "Muy perdido o confundido",
+		"tipo": "dicho",
+		"origen": "El Salvador"
+	},
+	{
+		"id": "eso-no-es-de-mi-coraje",
+		"refran": "Eso no es de mi coraje",
+		"significado": "Eso no me gusta",
+		"tipo": "dicho",
+		"origen": "El Salvador"
+	},
+	{
+		"id": "flaco-que-onda",
+		"refran": "Flaco, qué onda",
+		"significado": "Amigo, ¿qué pasa?",
+		"tipo": "dicho",
+		"origen": "Nicaragua"
+	},
+	{
+		"id": "esta-chico",
+		"refran": "Está chico",
+		"significado": "Es fácil",
+		"tipo": "dicho",
+		"origen": "Nicaragua"
+	},
+	{
+		"id": "no-seas-codo",
+		"refran": "No seas codo",
+		"significado": "No seas tacaño",
+		"tipo": "dicho",
+		"origen": "Nicaragua"
+	},
+	{
+		"id": "pura-mica",
+		"refran": "Pura mica",
+		"significado": "Puro engaño",
+		"tipo": "dicho",
+		"origen": "Nicaragua"
+	},
+	{
+		"id": "te-lleve-puro-guayabo",
+		"refran": "Te llevé al puro guayabo",
+		"significado": "Te metí en un problema",
+		"tipo": "dicho",
+		"origen": "Nicaragua"
+	},
+	{
+		"id": "pura-vida",
+		"refran": "Pura vida",
+		"significado": "Todo bien, que vaya bien",
+		"tipo": "dicho",
+		"origen": "Costa Rica"
+	},
+	{
+		"id": "que-chuzo",
+		"refran": "Que chuzo",
+		"significado": "Qué malo o difícil",
+		"tipo": "dicho",
+		"origen": "Costa Rica"
+	},
+	{
+		"id": "hermano-tuanis",
+		"refran": "Hermano, tuanis",
+		"significado": "Hermano, está bien",
+		"tipo": "dicho",
+		"origen": "Costa Rica"
+	},
+	{
+		"id": "mas-corrido-iguana-lena",
+		"refran": "Más corrido que iguana en leña",
+		"significado": "Muy astuto",
+		"tipo": "dicho",
+		"origen": "Costa Rica"
+	},
+	{
+		"id": "echale-aguita-nomas",
+		"refran": "Echale agüita nomás",
+		"significado": "Agrega un poco de agua (flexibilidad)",
+		"tipo": "dicho",
+		"origen": "Costa Rica"
+	},
+	{
+		"id": "mas-fresco-que-lechuga",
+		"refran": "Más fresco que lechuga",
+		"significado": "Muy atrevido o desvergonzado",
+		"tipo": "dicho",
+		"origen": "Panamá"
+	},
+	{
+		"id": "vea-chamaco",
+		"refran": "Vea, chamaco",
+		"significado": "Oye, muchacho",
+		"tipo": "dicho",
+		"origen": "Panamá"
+	},
+	{
+		"id": "ta-de-rechupete",
+		"refran": "Tá' de rechupete",
+		"significado": "Está delicioso",
+		"tipo": "dicho",
+		"origen": "Panamá"
+	},
+	{
+		"id": "no-seas-picadiente",
+		"refran": "No seas picadiente",
+		"significado": "No seas chismoso",
+		"tipo": "dicho",
+		"origen": "Panamá"
+	},
+	{
+		"id": "ese-es-de-hueso-colorado",
+		"refran": "Ese es de hueso colorado",
+		"significado": "Esa persona es valiente",
+		"tipo": "dicho",
+		"origen": "Panamá"
+	},
+	{
+		"id": "que-chilero",
+		"refran": "Qué chilero",
+		"significado": "Qué bueno o emocionante",
+		"tipo": "dicho",
+		"origen": "Guatemala"
+	},
+	{
+		"id": "che-vos-ta-loco-guatemala",
+		"refran": "Che, vos tá' loco",
+		"significado": "Oye, estás loco",
+		"tipo": "dicho",
+		"origen": "Guatemala"
+	},
+	{
+		"id": "mas-roto-que-calceti-pobre",
+		"refran": "Más roto que calcetín de pobre",
+		"significado": "Algo muy usado o gastado",
+		"tipo": "dicho",
+		"origen": "Guatemala"
+	},
+	{
+		"id": "no-seas-chucho",
+		"refran": "No seas chucho",
+		"significado": "No seas tonto",
+		"tipo": "dicho",
+		"origen": "Guatemala"
+	},
+	{
+		"id": "pues-que",
+		"refran": "Pues qué",
+		"significado": "¿Y entonces qué?",
+		"tipo": "dicho",
+		"origen": "Guatemala"
+	}
+]
